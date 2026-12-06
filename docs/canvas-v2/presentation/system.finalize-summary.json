@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/docs/canvas-v2/presentation/system.json",
+    "sha256": "23c8c13abe7d5e6e9dbd9b6e6168faab6dd690fae4f617d3fa7c1ee99353d5dd",
+    "bytes": 4448
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/docs/canvas-v2/presentation/system.html",
+    "sha256": "dcb0bacd43d08c4b32df6837e5b0782749a3737fe87d7deb798b96771665b973",
+    "bytes": 845372
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/private/tmp/canvas-v2-arch-review/system.finalize.json",
+    "summaryReceipt": "/private/tmp/canvas-v2-arch-review/system.finalize-summary.json",
+    "browserCheckReceipt": "/private/tmp/canvas-v2-arch-review/system.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-06T09:42:55.535Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.4. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2427,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

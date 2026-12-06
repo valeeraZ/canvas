@@ -23,6 +23,14 @@ Go 是独立服务的候选。例如 CAN-021 的大文件解析如果受 CPU 或
 
 Python 仅用于必需的 Python 专属 SDK 或算法库，并将该依赖封装在独立服务内。采用前在对应工单记录所需能力、Node.js 和 Go 的替代方案及不适用原因。性能结论使用业务负载下的吞吐、P95 和峰值内存。
 
+## D12 · File worker 采用 DuckDB · 2026-12-07
+
+在独立 Node.js File worker 内通过 `@duckdb/node-api` 嵌入 DuckDB。对于项目上传的 Parquet，Worker 按受信的数据集绑定取得固定版本的对象，用 `read_parquet` 执行字段投影、授权过滤和聚合，将有界结果映射为公共 QueryResult。CSV 使用已登记的列类型和解析选项；Excel 按指定工作表解析后交给同一聚合路径。保留原文件，首版无需把每次上传永久转换为 Parquet。
+
+企业 catalog 中的 Hive 表继续走 Trino，包括底层存储为 Parquet 的表。实时订阅继续由流连接器处理。API 只接收结构化 QuerySpec；源路径、SQL 标识符、对象凭据和扩展由服务端控制。Worker 按任务限制并发、线程、内存和临时磁盘，取消后清理资源。
+
+验证：用 DuckDB v2.0.1 的 Node 客户端生成包含八笔订单的 Parquet，再按日期和地区范围过滤、按月和地区求和。结果为十月 North 200.00、South 90.00，十一月 North 150.00、South 120.00，与架构文章的四组金额一致。此验证覆盖本地文件和十进制聚合。S3 版本读取、任务取消和容器内负载测试由 CAN-021 验收。[DuckDB Node 客户端](https://duckdb.org/docs/stable/clients/node_neo/overview.html) · [DuckDB Parquet 查询](https://duckdb.org/docs/stable/data/parquet/overview.html)
+
 ## 选型依据
 
 - 字段、维度与度量指导分析编辑器的交互设计。 [Tableau 的字段语义](https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles.htm)

@@ -1,0 +1,59 @@
+{
+  "diagram_type": "architecture",
+  "status": "planned-design",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-overview.architecture.json",
+    "sha256": "21f4816334beff39e0146b94036f8602bd1af3fb47f9b1e006a82267d4d6cfac",
+    "bytes": 5431
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-overview.html",
+    "sha256": "48f1ee2b05c3a74b11212e83c867d6465a33eab778c78c3a1084fa2bb6ce6bf7",
+    "bytes": 812965
+  },
+  "validation": {
+    "profile": "showcase",
+    "checks_passed": 9,
+    "check_count": 9,
+    "errors": 0,
+    "warnings": 0
+  },
+  "browser_evidence": "passed",
+  "browser_receipt": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-overview.visual-check.json",
+  "visual_review": "passed",
+  "visual_review_scope": [
+    "2048x1320 light screenshot",
+    "1440x900 dark screenshot",
+    "node search and file-worker passport in Codex browser"
+  ],
+  "correction_rounds": 0,
+  "correction_scope": "post-delivery visual review; frozen artifact unchanged",
+  "authoring_revisions": 5,
+  "planned_contracts": {
+    "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-data-contracts.md",
+    "sha256": "79c2f39939053981fd665793782c730cd9c229e3563efa54088dbd827afb87b1",
+    "bytes": 25255
+  },
+  "planned_schema": {
+    "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-proposed-schema.sql",
+    "sha256": "612ed6a4b80315d04e7147f04e9b28399a0666071274acad9a55d380dabed138",
+    "bytes": 8720
+  },
+  "contract_verification": {
+    "status": "passed",
+    "json_examples_parsed": 8,
+    "dashboard_query_spec_matches_standalone": true,
+    "csv_example_utf8_lf_bytes": 90,
+    "decimal_aggregation_rows": [
+      [
+        "JP",
+        "250.00"
+      ],
+      [
+        "CN",
+        "200.00"
+      ]
+    ],
+    "database_execution": "not-executed; proposed review schema"
+  }
+}

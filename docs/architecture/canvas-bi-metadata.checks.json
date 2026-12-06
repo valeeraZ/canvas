@@ -1,0 +1,72 @@
+{
+  "artifact_type": "metadata-entity-relationship-diagram",
+  "status": "static-consistency-pass",
+  "source": {
+    "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-proposed-schema.sql",
+    "sha256": "612ed6a4b80315d04e7147f04e9b28399a0666071274acad9a55d380dabed138"
+  },
+  "artifacts": [
+    {
+      "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata.dbml",
+      "sha256": "02044a584b49c1a579c89bf20d2a8d428b432affbb9b627d8318af4fb92402bd",
+      "bytes": 9235
+    },
+    {
+      "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata-er.html",
+      "sha256": "6f8166c4c70b0ed1d3e8441a4dc3c2185abbf8dee99e0250222792205db02e95",
+      "bytes": 44685
+    }
+  ],
+  "coverage": {
+    "tables": 7,
+    "columns": 94,
+    "primary_keys": 7,
+    "unique_constraints": 6,
+    "foreign_keys": 9,
+    "secondary_indexes": 2
+  },
+  "checks": {
+    "sql_dbml_html_table_order": "pass",
+    "all_columns_and_types": "pass",
+    "nullability_and_primary_keys": "pass",
+    "all_unique_and_secondary_indexes": "pass",
+    "exact_sql_composite_foreign_keys": "pass",
+    "tenant_app_scope_on_every_fk": "pass",
+    "active_file_version_back_reference": "pass",
+    "draft_and_published_revision_back_references": "pass",
+    "metadata_only_boundary": "pass",
+    "embedded_download_matches_dbml": "pass",
+    "no_external_runtime_dependencies": "pass",
+    "nine_drawn_fk_connectors": "pass"
+  },
+  "dbml_validation": {
+    "method": "Static structural checks against SQL and official DBML syntax documentation",
+    "parser_available": false,
+    "reference": "https://dbml.dbdiagram.io/docs/",
+    "sql_check_representation": "English table notes; DBML is visual documentation, not an executable replacement for the SQL proposal"
+  },
+  "javascript_syntax": "pass: node --check",
+  "browser_evidence": {
+    "kind": "manual-CUA-browser",
+    "status": "passed",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "observations": [
+      "Relationships overview renders seven tables and nine foreign keys",
+      "dataset_field inspector shows semantic_version as PK only and the exact composite FK",
+      "All fields view renders 94 columns",
+      "Light and dark theme switching works",
+      "Blueprint embeds the ER view without external files"
+    ],
+    "screenshots": [
+      "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata-er.light.jpg",
+      "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata-er.dark.jpg"
+    ]
+  },
+  "visual_review": "passed",
+  "sql_execution": "none; no migrations or table changes",
+  "checked_at_utc": "2026-10-04T10:15:46.061129+00:00",
+  "overview_key_correction": "dataset_id (PK/FK) and semantic_version (PK) shown separately"
+}
