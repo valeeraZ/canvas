@@ -29,7 +29,7 @@ node tools/canvas-board.mjs list
 | 技术路线、理由、备选、验证工单 | [技术决策](decisions.md) | 选型变化或实验产生结论 |
 | 现有实现与技术输入 | 本仓库运行代码；[现有架构草案](../architecture/canvas-bi-data-contracts.md) | 引用已有成果前核对代码与工作树 |
 
-初始化时产品基线为主分支 `8744138`。已有 CSV、编辑器、共享和 SDK 代码可作为复用候选。Better Auth 的探索位于本机 `.worktrees/codex-open-source-auth-workspace`。历史工作树与未提交架构材料在其他 clone 中可能不存在。v2 工单完成情况以本看板的实际验收证据计算。
+旧版运行代码保存在 Git 历史的 `8744138`。既有 CSV、编辑器、共享和 SDK 代码可作为复用候选。Better Auth 探索所在的本地分支为 `codex/open-source-auth-workspace`，是否可用需核对当前 clone。v2 工单的完成情况以看板中的验收证据为准。
 
 ## 交付顺序
 

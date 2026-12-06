@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Canvas BI · 目标架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1380,
+      850
+    ]
+  },
+  "components": [
+    {
+      "id": "canvas-runtime",
+      "type": "frontend",
+      "label": "Portal / React SDK",
+      "sublabel": "共享 Dashboard Runtime",
+      "tag": "定义 JSON · QuerySpec · 结果",
+      "pos": [
+        40,
+        320
+      ],
+      "size": [
+        210,
+        90
+      ]
+    },
+    {
+      "id": "canvas-api",
+      "type": "backend",
+      "label": "Canvas API",
+      "sublabel": "会话 · 权限 · 配置 · 上传",
+      "tag": "TypeScript / Fastify",
+      "pos": [
+        320,
+        320
+      ],
+      "size": [
+        210,
+        90
+      ]
+    },
+    {
+      "id": "canvas-query",
+      "type": "backend",
+      "label": "查询协调与编译",
+      "sublabel": "缓存 · 限额 · 字段映射 · RLS",
+      "tag": "QuerySpec → 引擎请求",
+      "pos": [
+        600,
+        320
+      ],
+      "size": [
+        210,
+        90
+      ]
+    },
+    {
+      "id": "enterprise-trino",
+      "type": "backend",
+      "label": "企业 Trino",
+      "sublabel": "执行 SQL · 聚合 · 取消",
+      "tag": "columns + rows",
+      "pos": [
+        880,
+        320
+      ],
+      "size": [
+        170,
+        90
+      ]
+    },
+    {
+      "id": "enterprise-hive",
+      "type": "database",
+      "label": "企业 Hive",
+      "sublabel": "DBA 管理表与元数据",
+      "tag": "hive.analytics.orders",
+      "pos": [
+        1120,
+        320
+      ],
+      "size": [
+        220,
+        90
+      ]
+    },
+    {
+      "id": "canvas-metadata",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Dataset · 字段 · 发布版本",
+      "tag": "只持久化元数据",
+      "pos": [
+        320,
+        70
+      ],
+      "size": [
+        210,
+        90
+      ]
+    },
+    {
+      "id": "canvas-redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "短期结果 · 任务 · 配额",
+      "tag": "JSON / Stream / 协调状态",
+      "pos": [
+        600,
+        70
+      ],
+      "size": [
+        210,
+        90
+      ]
+    },
+    {
+      "id": "canvas-file-worker",
+      "type": "backend",
+      "label": "文件查询 Worker",
+      "sublabel": "查看时解析 CSV / Excel",
+      "tag": "临时行记录 → 聚合结果",
+      "pos": [
+        600,
+        590
+      ],
+      "size": [
+        210,
+        90
+      ]
+    },
+    {
+      "id": "enterprise-object-store",
+      "type": "cloud",
+      "label": "S3 兼容存储",
+      "sublabel": "原始 CSV / XLSX 文件",
+      "tag": "bucket + key + fileVersion",
+      "pos": [
+        880,
+        590
+      ],
+      "size": [
+        220,
+        90
+      ]
+    },
+    {
+      "id": "enterprise-events",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "文件完成 · 版本更新事件",
+      "tag": "事件 JSON · 不传文件内容",
+      "pos": [
+        320,
+        590
+      ],
+      "size": [
+        210,
+        90
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "flow-client-api",
+      "from": "canvas-runtime",
+      "to": "canvas-api",
+      "label": "F01 HTTPS/JSON",
+      "variant": "emphasis",
+      "labelDy": -45
+    },
+    {
+      "id": "flow-api-query",
+      "from": "canvas-api",
+      "to": "canvas-query",
+      "label": "F02 QuerySpec",
+      "variant": "emphasis"
+    },
+    {
+      "id": "flow-query-trino",
+      "from": "canvas-query",
+      "to": "enterprise-trino",
+      "label": "F03 SQL/JSON",
+      "variant": "emphasis"
+    },
+    {
+      "id": "flow-trino-hive",
+      "from": "enterprise-trino",
+      "to": "enterprise-hive",
+      "label": "F04 表扫描",
+      "variant": "emphasis"
+    },
+    {
+      "id": "flow-api-metadata",
+      "from": "canvas-api",
+      "to": "canvas-metadata",
+      "label": "F05 元数据 SQL"
+    },
+    {
+      "id": "flow-query-cache",
+      "from": "canvas-query",
+      "to": "canvas-redis",
+      "label": "F06 缓存 / 配额"
+    },
+    {
+      "id": "flow-query-file",
+      "from": "canvas-query",
+      "to": "canvas-file-worker",
+      "label": "F07 文件查询",
+      "labelDy": 96
+    },
+    {
+      "id": "flow-file-object",
+      "from": "canvas-file-worker",
+      "to": "enterprise-object-store",
+      "label": "F08 GET 文件"
+    },
+    {
+      "id": "flow-api-events",
+      "from": "canvas-api",
+      "to": "enterprise-events",
+      "label": "F09 异步事件",
+      "variant": "dashed",
+      "labelDy": 96
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "主路径：企业 Hive",
+      "items": [
+        "QuerySpec 编译为只读 SQL；Trino 返回聚合结果。",
+        "已有企业表由 DBA 管理，Canvas 创建逻辑 Dataset。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "文件路径：首次查看时加载",
+      "items": [
+        "S3 保存原文件；Worker 按需解析并聚合。",
+        "PostgreSQL 不保存行记录、预览样本或查询结果。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "图示口径",
+      "items": [
+        "新规划，非当前实现；示例名称与 Schema 为拟议契约。",
+        "连线箭头表示请求方向；响应类型详见数据契约手册。"
+      ]
+    }
+  ]
+}

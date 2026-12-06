@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Canvas BI · Target Architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1380,
+      850
+    ]
+  },
+  "components": [
+    {
+      "id": "dashboard-runtime",
+      "type": "frontend",
+      "label": "Portal / React SDK",
+      "sublabel": "Shared Dashboard Runtime",
+      "tag": "DashboardDefinition + QueryResult",
+      "pos": [
+        40,
+        310
+      ],
+      "size": [
+        220,
+        96
+      ]
+    },
+    {
+      "id": "canvas-backend",
+      "type": "backend",
+      "label": "Canvas Backend",
+      "sublabel": "API + Query Coordinator",
+      "tag": "Our TypeScript modules · one deployment",
+      "pos": [
+        390,
+        310
+      ],
+      "size": [
+        270,
+        96
+      ]
+    },
+    {
+      "id": "trino-engine",
+      "type": "backend",
+      "label": "Enterprise Trino",
+      "sublabel": "Read-only SQL execution",
+      "tag": "columns / data / nextUri",
+      "pos": [
+        790,
+        310
+      ],
+      "size": [
+        210,
+        96
+      ]
+    },
+    {
+      "id": "hive-data-platform",
+      "type": "database",
+      "label": "Enterprise Hive",
+      "sublabel": "Existing tables · DBA owned",
+      "tag": "hive.analytics.orders",
+      "pos": [
+        1130,
+        310
+      ],
+      "size": [
+        210,
+        96
+      ]
+    },
+    {
+      "id": "postgres-metadata",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Metadata + dashboard revisions",
+      "tag": "No source rows or QueryResult",
+      "pos": [
+        390,
+        70
+      ],
+      "size": [
+        270,
+        96
+      ]
+    },
+    {
+      "id": "redis-coordination",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "Result TTL · limits · Streams",
+      "tag": "QueryResult / job envelopes",
+      "pos": [
+        790,
+        70
+      ],
+      "size": [
+        210,
+        96
+      ]
+    },
+    {
+      "id": "file-query-worker",
+      "type": "backend",
+      "label": "File Query Worker",
+      "sublabel": "Load on demand · aggregate",
+      "tag": "Isolated process · temporary typed rows",
+      "pos": [
+        790,
+        590
+      ],
+      "size": [
+        210,
+        96
+      ]
+    },
+    {
+      "id": "s3-originals",
+      "type": "cloud",
+      "label": "S3-compatible Storage",
+      "sublabel": "Original CSV / XLSX bytes",
+      "tag": "bucket + objectKey + fileVersion",
+      "pos": [
+        1130,
+        590
+      ],
+      "size": [
+        210,
+        96
+      ]
+    },
+    {
+      "id": "kafka-events",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "File / version events",
+      "tag": "IDs + versions · no rows",
+      "pos": [
+        390,
+        590
+      ],
+      "size": [
+        270,
+        96
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-query-contract",
+      "from": "dashboard-runtime",
+      "to": "canvas-backend",
+      "label": "QuerySpec JSON",
+      "variant": "emphasis"
+    },
+    {
+      "id": "backend-trino-contract",
+      "from": "canvas-backend",
+      "to": "trino-engine",
+      "label": "SQL / typed JSON",
+      "variant": "emphasis",
+      "labelDy": 16
+    },
+    {
+      "id": "trino-hive-read",
+      "from": "trino-engine",
+      "to": "hive-data-platform",
+      "label": "Scan existing table",
+      "variant": "emphasis"
+    },
+    {
+      "id": "backend-pg-config",
+      "from": "canvas-backend",
+      "to": "postgres-metadata",
+      "label": "Config + metadata"
+    },
+    {
+      "id": "backend-redis-coordination",
+      "from": "canvas-backend",
+      "to": "redis-coordination",
+      "label": "Cache / limits / jobs"
+    },
+    {
+      "id": "backend-file-work",
+      "from": "canvas-backend",
+      "to": "file-query-worker",
+      "label": "Task via Redis Streams"
+    },
+    {
+      "id": "worker-s3-read",
+      "from": "file-query-worker",
+      "to": "s3-originals",
+      "label": "GET file bytes"
+    },
+    {
+      "id": "backend-kafka-event",
+      "from": "canvas-backend",
+      "to": "kafka-events",
+      "label": "Async metadata event",
+      "variant": "dashed",
+      "labelDy": 96
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Hive chart contract",
+      "items": [
+        "QuerySpec: ds_orders · country · SUM(revenue)",
+        "SQL targets hive.analytics.orders; Canvas creates no tables."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "File chart contract",
+      "items": [
+        "Upload original bytes to S3; persist only file references.",
+        "View on cache miss: task → Worker → S3 → aggregate."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "One result contract",
+      "items": [
+        "columns: country STRING, revenue_sum DECIMAL(38,2)",
+        "rows: [[\"JP\",\"250.00\"],[\"CN\",\"200.00\"]] · decimal strings"
+      ]
+    }
+  ]
+}
