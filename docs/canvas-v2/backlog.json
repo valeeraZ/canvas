@@ -1,0 +1,355 @@
+[
+  {
+    "id": "F01",
+    "title": "试点与验收",
+    "outcome": "一个真实项目同时验收分析制作和 SDK 嵌入。",
+    "tickets": [
+      {
+        "id": "CAN-001",
+        "title": "取得试点报表与验收基线",
+        "milestone": "pilot",
+        "depends": [],
+        "scope": "docs/canvas-v2/pilot/（拟建）",
+        "change": "登记报表负责人、宿主、数据负责人、权威 SQL、两种可见范围、脱敏样本、流量基线及可接受的数据新鲜度。仅保存获准的引用。",
+        "unit": "复核报表、SQL、角色与验收步骤一一对应。",
+        "live": "用试点允许的只读身份执行参考查询，请业务负责人确认指标、数据范围及上线目标。",
+        "perf": "记录工作日峰值、每屏图数、首图和筛选 P95、误差与延迟预算；没有基线则标明采集方式。"
+      },
+      {
+        "id": "CAN-017",
+        "title": "验收真实项目与上线容量",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-001",
+          "CAN-005",
+          "CAN-011",
+          "CAN-012",
+          "CAN-013",
+          "CAN-014",
+          "CAN-015",
+          "CAN-016"
+        ],
+        "scope": "试点宿主、tools/tests、infra、试点验收记录",
+        "change": "从审批开始，以真实宿主、真实只读源和两种身份演练发布、回退、撤权与峰值访问。",
+        "unit": "重跑权限矩阵、指标对账、SDK 兼容与协作回归。",
+        "live": "试点负责人在宿主验收：同步编辑后发布成功，两个用户所得范围正确，撤权后缓存与长连接都停止提供数据。",
+        "perf": "按 CAN-001 确认的峰值混合回放，实测冷/热首图、筛选 P95、错误率、目标源负载和协作延迟全部在预算内。"
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "title": "数据与画布契约",
+    "outcome": "编辑器、CLI 和嵌入视图读写相同版本的定义。",
+    "tickets": [
+      {
+        "id": "CAN-002",
+        "title": "固定可执行的画布与查询契约",
+        "milestone": "pilot",
+        "depends": [],
+        "scope": "packages/contracts、tools/test-data",
+        "change": "建立 v2 命名空间；用固定字段 ID 表达维度、聚合、过滤、布局、发布版本及带类型的查询结果。输出一份无企业依赖的销售夹具。",
+        "unit": "合法样例往返一致；未知版本和无效字段引用有稳定错误；金额精度可回放。",
+        "live": "从干净进程读入样例，验证并再次导出，另一调用方读回后得到相同字段、金额和布局。",
+        "perf": "记录夹具大小及解析耗时作为后续基线，比较相同输入。"
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "title": "账户、项目与平台管理",
+    "outcome": "个人直接登录；平台与项目管理员在各自范围管理资源。",
+    "tickets": [
+      {
+        "id": "CAN-003",
+        "title": "个人登录并创建首个项目",
+        "milestone": "pilot",
+        "depends": [],
+        "scope": "apps/web、apps/backend/modules/auth、packages/db（按现有 src 布局落位）",
+        "change": "评估独立工作树中的 Better Auth 代码；实现可重复执行的个人空间和项目创建，旧租户迁移策略另记。",
+        "unit": "注册重试只产生一个归属；未加入项目的主体无权读取项目。",
+        "live": "两个浏览器用不同账户登录，分别创建项目，重登后仍能看到自己的项目。",
+        "perf": "记录登录到项目页的响应基线。"
+      },
+      {
+        "id": "CAN-004",
+        "title": "成员与项目角色",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-003"
+        ],
+        "scope": "apps/backend、packages/db、apps/web",
+        "change": "项目所有者邀请或移除成员，区分项目管理、编辑、查看；服务端执行角色检查。",
+        "unit": "覆盖跨项目、降权、最后一个所有者和邀请重试。",
+        "live": "用所有者和查看者各走一次成员管理页面，验证只读与变更的实际结果。",
+        "perf": "对照单项目与多项目列表延迟。"
+      },
+      {
+        "id": "CAN-005",
+        "title": "平台管理员管理用户和项目",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-004"
+        ],
+        "scope": "apps/backend、apps/web、packages/db",
+        "change": "提供用户和项目检索、停用与审计记录，平台运营权限与数据查询授权分开。",
+        "unit": "普通成员无法执行平台操作；停用后会话失去访问权。",
+        "live": "用平台管理员停用测试项目，在原浏览器验证，同时确认其他项目仍能使用。",
+        "perf": "以试点规模分页检索并记录 P95。"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "title": "企业数据治理与 Trino",
+    "outcome": "分析人员可以发现、申请并查询企业数据集。",
+    "tickets": [
+      {
+        "id": "CAN-006",
+        "title": "登记企业数据源和字段",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-002",
+          "CAN-004"
+        ],
+        "scope": "apps/backend、packages/db、apps/web",
+        "change": "从预配置的 Trino catalog 发现允许公开的表元数据；管理员登记数据集、负责人及稳定字段映射。",
+        "unit": "发现结果限于允许的元数据；字段重命名可识别版本。",
+        "live": "从测试 Hive catalog 登记一张表，普通用户可发现并看到申请入口，授权前不能预览数据。",
+        "perf": "记录元数据分页时间及对 metastore 的调用量。"
+      },
+      {
+        "id": "CAN-007",
+        "title": "申请、审批和撤销数据使用权",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-006"
+        ],
+        "scope": "apps/backend、packages/db、apps/web",
+        "change": "将数据资源及范围授权给用户或项目；实现审批、到期、撤销与审计。",
+        "unit": "申请重试去重；未授权、范围外、已撤销查询均拒绝。",
+        "live": "申请人、数据负责人分别登录完成申请审批，撤权后使用原会话再次请求预览被拒绝。",
+        "perf": "测权限校验开销及撤权传播时间。"
+      },
+      {
+        "id": "CAN-008",
+        "title": "通过 Trino 查询第一张企业表",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-007"
+        ],
+        "scope": "apps/backend/src/modules/query、packages/contracts、infra/local",
+        "change": "编译受控字段与过滤条件，经服务端授权上下文执行只读 Trino 查询，支持分页、取消、DECIMAL。",
+        "unit": "参考数据集的精确金额、超时取消、无权字段和租户隔离均正确。",
+        "live": "对真实 Trino 测试实例执行相同口径的参考 SQL 和 Canvas 查询，比对行、顺序约定与精度。",
+        "perf": "记录冷查询耗时、扫描量与取消后的资源释放。"
+      },
+      {
+        "id": "CAN-018",
+        "title": "扩展企业 PostgreSQL 与 S3 表",
+        "milestone": "expansion",
+        "depends": [
+          "CAN-008"
+        ],
+        "scope": "apps/backend、infra/local、tools/tests",
+        "change": "用同一数据集契约接入已批准的 PostgreSQL catalog 和有元数据的 S3 表。",
+        "unit": "三种源对同一逻辑类型和过滤条件返回一致结果。",
+        "live": "分别从 PostgreSQL 和 S3 表制图，与各自参考查询对账。",
+        "perf": "记录过滤下推、扫描量、源端并发上限。"
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "title": "分析编辑与发布",
+    "outcome": "用户拖入字段生成可交互分析图，并发布可回退的画布。",
+    "tickets": [
+      {
+        "id": "CAN-009",
+        "title": "持久化画布草稿与发布版本",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-002",
+          "CAN-004"
+        ],
+        "scope": "packages/db、apps/backend/src/modules/dashboards",
+        "change": "保存组件和查询定义；发布不可变版本，允许切回上一发布版本。",
+        "unit": "版本写入冲突、重复发布、撤回及项目隔离有确定结果。",
+        "live": "发布 A，修改草稿 B，在独立只读会话先读到 A，发布 B 后切回 A。",
+        "perf": "记录代表性画布的保存与发布开销。"
+      },
+      {
+        "id": "CAN-010",
+        "title": "拖字段制图与组件排版",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-008",
+          "CAN-009"
+        ],
+        "scope": "apps/web/src/components/portal、packages/contracts",
+        "change": "以地区收入和订单明细为例，支持拖维度/度量、聚合、拖组件、缩放与保存；比较已有 dnd-kit/Recharts 与免费候选。",
+        "unit": "字段映射、精度显示与布局序列化符合契约。",
+        "live": "在浏览器从空草稿搭两张视图，刷新后恢复布局与配置，结果与 SQL 相符。",
+        "perf": "在同一设备记录拖动帧耗时和首次出图时间，保留对照。"
+      },
+      {
+        "id": "CAN-011",
+        "title": "筛选联动和发布预览",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-010"
+        ],
+        "scope": "apps/web、画布查询与发布 API",
+        "change": "统一月份筛选与点图筛选，在编辑器和发布视图展示相同结果。",
+        "unit": "筛选组合、空结果和清除筛选后恢复正确。",
+        "live": "选择地区和月份，核对关联表格、预览和已发布视图；再改草稿，已发布页保持原版本。",
+        "perf": "交互筛选 P95 和单次操作的后端查询数进入基线。"
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "title": "宿主接入与私有源",
+    "outcome": "开发者注册应用，以实际访问者身份嵌入画布或提供项目数据。",
+    "tickets": [
+      {
+        "id": "CAN-012",
+        "title": "宿主应用 onboarding 与嵌入会话",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-004",
+          "CAN-007",
+          "CAN-009"
+        ],
+        "scope": "apps/backend、packages/db、apps/web",
+        "change": "登记项目、域名、宿主服务端身份和用户映射；交换短期、限定资源的嵌入会话。",
+        "unit": "覆盖过期、停用应用、错误域名与跨项目画布。",
+        "live": "示例宿主后端为两个用户各换取会话，拥有画布访问权但无数据授权的用户仅见允许内容。",
+        "perf": "基线记录签发与续期 P95。"
+      },
+      {
+        "id": "CAN-013",
+        "title": "交付可安装的前端 SDK",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-011",
+          "CAN-012"
+        ],
+        "scope": "packages/embed-sdk、独立示例宿主、tools/tests",
+        "change": "发布本地可安装包，共用发布视图；定义挂载、过滤、过期续期、卸载和错误回调。",
+        "unit": "检查打包入口、类型和重复挂载/卸载。",
+        "live": "在仓库外建最小宿主安装打包产物，登录一次后嵌入并过滤画布；断开重连可恢复。",
+        "perf": "记录包体、嵌入冷/热首图和卸载后连接数。"
+      },
+      {
+        "id": "CAN-019",
+        "title": "项目后端提供私有数据集",
+        "milestone": "expansion",
+        "depends": [
+          "CAN-008",
+          "CAN-012",
+          "CAN-013"
+        ],
+        "scope": "apps/backend、packages/embed-sdk、示例宿主后端",
+        "change": "定义只读服务端数据提供接口、字段契约、超时及凭据托管边界。浏览器只持短期会话。",
+        "unit": "验证签名身份、字段白名单、撤销与跨项目隔离。",
+        "live": "宿主使用自身私有后端数据制作一张图，通过发布版查看；其他项目访问被拒绝。",
+        "perf": "比较私有源和 Trino 路径的查询延迟与超时释放。"
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "title": "实时协作与 Agent CLI",
+    "outcome": "多人和 agent 在同一草稿上工作，变更可审阅、可恢复。",
+    "tickets": [
+      {
+        "id": "CAN-014",
+        "title": "两位编辑者实时修改同一画布",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-009",
+          "CAN-010"
+        ],
+        "scope": "apps/backend、apps/web、packages/contracts",
+        "change": "以不同组件并发、同字段冲突、删除与断线恢复比较 Yjs 和服务端顺序操作，再落地一个方案。",
+        "unit": "用固定操作序列验证收敛、发布快照、重连与失去编辑权限。",
+        "live": "双浏览器并行移动组件和修改字段；断网重连看到同一结果，读者仍看到发布版本。",
+        "perf": "记录协作传播 P95、每房间连接和恢复耗时。"
+      },
+      {
+        "id": "CAN-015",
+        "title": "CLI 与在线编辑器共用草稿",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-009",
+          "CAN-014"
+        ],
+        "scope": "拟建 packages/cli、packages/contracts、apps/backend",
+        "change": "提供读取、校验、diff、apply、publish；使用可追溯身份、版本前置条件与幂等操作。",
+        "unit": "重复 apply 不重复创建；过期变更返回可处理的冲突。",
+        "live": "命令行添加图表时另一用户移动组件，浏览器看到两项操作；无发布权限的身份不能 publish。",
+        "perf": "记录代表性定义的 diff/apply 延迟和 API 往返数。"
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "title": "容量与隔离",
+    "outcome": "高峰时已发布画布可读，一个项目的昂贵查询受限。",
+    "tickets": [
+      {
+        "id": "CAN-016",
+        "title": "查询预算、缓存与负载隔离",
+        "milestone": "pilot",
+        "depends": [
+          "CAN-008",
+          "CAN-009"
+        ],
+        "scope": "apps/backend、packages/queue、infra、tools/tests",
+        "change": "缓存键绑定有效权限、数据和语义版本；合并相同请求，限制并发与等待，支持取消和按项目观测。",
+        "unit": "校验同权限命中、范围变化重新鉴权、撤权和取消；校验拥塞时其他项目继续服务。",
+        "live": "回放多用户热门画布并在缓存命中时撤权；核对实际 Trino 执行数与各用户返回行。",
+        "perf": "对照原始负载，记录命中率、排队 P95、源端并发和拒绝率；试点上线预算见 CAN-001。"
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "title": "实时数据与独立文件分析",
+    "outcome": "支持试点以外的数据接入模式，并明确数据新鲜度。",
+    "tickets": [
+      {
+        "id": "CAN-020",
+        "title": "接入可订阅的 Live 数据",
+        "milestone": "expansion",
+        "depends": [
+          "CAN-007",
+          "CAN-009",
+          "CAN-013",
+          "CAN-016"
+        ],
+        "scope": "apps/backend、apps/web、packages/contracts、示例实时源",
+        "change": "按业务新鲜度对比轮询和推送；对事件订阅实现授权、游标、重连和背压。",
+        "unit": "覆盖乱序、重复事件、慢消费者、撤权断订阅。",
+        "live": "同一实时源向授权面板推送增量，两位不同权限用户断线重连后各自恢复。",
+        "perf": "记录端到端新鲜度、积压、丢弃策略与资源上限。"
+      },
+      {
+        "id": "CAN-021",
+        "title": "独立 S3 文件按需查询",
+        "milestone": "expansion",
+        "depends": [
+          "CAN-002",
+          "CAN-007",
+          "CAN-016"
+        ],
+        "scope": "apps/backend/src/worker、packages/storage、apps/web",
+        "change": "CSV/Excel 上传原文件；独立文件 Worker 按需解析、聚合，PG 仅存配置、版本和状态。",
+        "unit": "覆盖版本、金额精度、文件大小限制、取消与临时内容清理。",
+        "live": "上传后首次制图才执行解析，与参考结果对账，再上传新版本仍可追溯旧版本。",
+        "perf": "记录首次解析延迟、峰值内存和缓存命中开销。"
+      }
+    ]
+  }
+]
