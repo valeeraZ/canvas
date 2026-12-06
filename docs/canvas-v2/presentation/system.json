@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Canvas v2 | Target architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "docs/canvas-v2/presentation/system.html"
+  },
+  "components": [
+    {
+      "id": "clients",
+      "type": "frontend",
+      "label": "Canvas clients",
+      "sublabel": "Portal, embed SDK and CLI",
+      "tag": "Personal and project use",
+      "pos": [
+        36,
+        230
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Canvas API",
+      "sublabel": "Fastify / TypeScript",
+      "tag": "Identity, grants and revisions",
+      "pos": [
+        342,
+        230
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "Query coordinator",
+      "sublabel": "Authorize, compile and admit",
+      "tag": "Bounded results and cancellation",
+      "pos": [
+        655,
+        230
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Enterprise Trino",
+      "sublabel": "Read-only SQL execution",
+      "tag": "Federated catalogs",
+      "pos": [
+        968,
+        230
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "tables",
+      "type": "database",
+      "label": "Enterprise tables",
+      "sublabel": "Hive and PostgreSQL",
+      "tag": "S3 tables via a metastore",
+      "pos": [
+        968,
+        435
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "metadata",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Users, projects and grants",
+      "tag": "Drafts and published revisions",
+      "pos": [
+        342,
+        40
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "Scoped cache and quotas",
+      "tag": "Short-lived results",
+      "pos": [
+        655,
+        40
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "collab",
+      "type": "backend",
+      "label": "Draft collaboration",
+      "sublabel": "Patch, reconcile and publish",
+      "tag": "Editing sessions",
+      "pos": [
+        342,
+        435
+      ],
+      "size": [
+        195,
+        85
+      ]
+    },
+    {
+      "id": "adapters",
+      "type": "backend",
+      "label": "Other data paths",
+      "sublabel": "File worker or private provider",
+      "tag": "Original files or host-owned data",
+      "pos": [
+        655,
+        435
+      ],
+      "size": [
+        195,
+        85
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "clients-api",
+      "from": "clients",
+      "to": "api",
+      "label": "Session"
+    },
+    {
+      "id": "api-query",
+      "from": "api",
+      "to": "query",
+      "label": "QuerySpec"
+    },
+    {
+      "id": "query-engine",
+      "from": "query",
+      "to": "engine",
+      "label": "Typed SQL"
+    },
+    {
+      "id": "engine-tables",
+      "from": "engine",
+      "to": "tables",
+      "label": "Scan"
+    },
+    {
+      "id": "api-metadata",
+      "from": "api",
+      "to": "metadata",
+      "label": "Persist"
+    },
+    {
+      "id": "query-cache",
+      "from": "query",
+      "to": "cache",
+      "label": "Reuse"
+    },
+    {
+      "id": "api-collab",
+      "from": "api",
+      "to": "collab",
+      "label": "Draft edits"
+    },
+    {
+      "id": "query-adapters",
+      "from": "query",
+      "to": "adapters",
+      "label": "Dispatch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trust boundary",
+      "items": [
+        "The host backend exchanges its identity for a viewer-scoped session.",
+        "Canvas verifies current grants before releasing query results."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Published views",
+      "items": [
+        "The SDK renders a published revision while authors edit a shared draft.",
+        "A revision pins the definition. Data freshness follows the dataset policy."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Streaming",
+      "items": [
+        "Live panels use scoped subscriptions with cursors and bounded buffers.",
+        "Draft synchronization carries editing operations on a separate channel."
+      ]
+    }
+  ]
+}

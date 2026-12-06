@@ -1,0 +1,187 @@
+// Canvas BI target metadata schema — review proposal, not a migration.
+// PostgreSQL stores configuration and execution metadata only.
+// No DatasetRow, sampleRows, business cells, QueryResult body, or Hive DDL.
+// The SQL proposal is authoritative for execution and CHECK constraints.
+// Every foreign key preserves tenant_id and app_id scope.
+
+Project canvas_bi_metadata {
+  database_type: 'PostgreSQL'
+  Note: 'Seven metadata-only tables. No source data or query results. SQL CHECK rules are documented as notes; application JSON allowlists must enforce the metadata boundary.'
+}
+
+Table data_source {
+  id text [pk, not null]
+  tenant_id text [not null]
+  app_id text [not null]
+  name text [not null]
+  source_type text [not null]
+  connection_ref text [not null]
+  config_json jsonb [not null, default: `'{}'::jsonb`, note: 'Connection configuration only; never source rows or plaintext credentials.']
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  Note: 'Connection references. CHECK rules: source_type is TRINO_HIVE or S3_FILE; config_json must be a JSON object. Credentials remain in external connection references.'
+  indexes {
+    (tenant_id, app_id, id) [unique]
+  }
+}
+
+Table dataset {
+  id text [pk, not null]
+  tenant_id text [not null]
+  app_id text [not null]
+  data_source_id text [not null]
+  name text [not null]
+  source_kind text [not null]
+  trino_catalog text
+  trino_schema text
+  trino_table text
+  active_file_version text
+  semantic_version bigint [not null, default: 1]
+  cache_generation bigint [not null, default: 1, note: 'Explicit Hive cache invalidation generation; not a data snapshot ID.']
+  metadata_json jsonb [not null, default: `'{}'::jsonb`, note: 'Logical dataset metadata only; no sample rows.']
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  Note: 'Logical data binding. CHECK rules: source_kind is HIVE_TABLE or UPLOADED_FILE; semantic_version > 0; cache_generation > 0; metadata_json is a JSON object. HIVE_TABLE requires catalog/schema/table and no active_file_version. UPLOADED_FILE requires all Trino physical names to be null; its active version can be null before inspection.'
+  indexes {
+    (tenant_id, app_id, id) [unique]
+    (tenant_id, app_id, data_source_id) [name: 'dataset_source_idx']
+  }
+}
+
+Table dataset_file_version {
+  tenant_id text [not null]
+  app_id text [not null]
+  dataset_id text [not null]
+  file_version text [not null]
+  bucket text [not null]
+  object_key text [not null]
+  object_version_id text
+  object_etag text [note: 'Object metadata; not a universal content hash.']
+  file_format text [not null]
+  original_file_name text [not null]
+  file_size_bytes bigint [not null]
+  parse_options_json jsonb [not null, default: `'{}'::jsonb`, note: 'sheetName, headerRow, delimiter, encoding, dateFormat; no cells or rows.']
+  inspection_status text [not null, default: 'UNINSPECTED']
+  event_publish_status text [not null, default: 'PENDING']
+  created_by text [not null]
+  created_at timestamptz [not null, default: `now()`]
+  Note: 'Immutable object references. CHECK rules: file_format is CSV or XLSX; file_size_bytes >= 0; parse_options_json is a JSON object; inspection_status is UNINSPECTED, INSPECTING, READY, or FAILED; event_publish_status is PENDING or PUBLISHED. Object keys are immutable per upload; ETag is not universally a content hash.'
+  indexes {
+    (tenant_id, app_id, dataset_id, file_version) [pk]
+  }
+}
+
+Table dataset_field {
+  tenant_id text [not null]
+  app_id text [not null]
+  dataset_id text [not null]
+  semantic_version bigint [not null]
+  field_id text [not null]
+  display_name text [not null]
+  logical_type text [not null]
+  decimal_precision integer
+  decimal_scale integer
+  field_role text [not null]
+  source_column_name text [not null, note: 'Existing Hive column name or CSV/XLSX header; no column values.']
+  source_column_index integer [note: 'Zero-based file column index when applicable.']
+  nullable boolean [not null, default: true]
+  allowed_aggregations "text[]" [not null, default: '{}', note: 'Allowed aggregation identifiers; never measure values.']
+  metadata_json jsonb [not null, default: `'{}'::jsonb`]
+  Note: 'Versioned field mapping. CHECK rules: semantic_version > 0; logical_type is STRING, BOOLEAN, INTEGER, DECIMAL, FLOAT, DATE, or TIMESTAMP; field_role is DIMENSION, MEASURE, or BOTH; source_column_index >= 0 when present; metadata_json is a JSON object. DECIMAL requires precision 1..38 and scale 0..precision; other types require null precision and scale.'
+  indexes {
+    (tenant_id, app_id, dataset_id, semantic_version, field_id) [pk]
+  }
+}
+
+Table dashboard {
+  id text [pk, not null]
+  tenant_id text [not null]
+  app_id text [not null]
+  name text [not null]
+  draft_revision_id text
+  published_revision_id text
+  created_by text [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  Note: 'Draft and publish pointers. CHECK rules: No SQL CHECK constraints. Revision pointers are nullable and tenant/app/dashboard-scoped. Published revision immutability is an application rule.'
+  indexes {
+    (tenant_id, app_id, id) [unique]
+  }
+}
+
+Table dashboard_revision {
+  id text [pk, not null]
+  tenant_id text [not null]
+  app_id text [not null]
+  dashboard_id text [not null]
+  revision_number integer [not null]
+  definition_json jsonb [not null, note: 'DashboardDefinition: layout, VizSpec, QuerySpec, Dataset IDs; no chart data.']
+  created_by text [not null]
+  created_at timestamptz [not null, default: `now()`]
+  published_at timestamptz
+  Note: 'Versioned chart configuration. CHECK rules: revision_number > 0; definition_json must be a JSON object. Only layout, VizSpec, QuerySpec, and Dataset bindings; no embedded chart rows or result bodies.'
+  indexes {
+    (tenant_id, app_id, dashboard_id, id) [unique]
+    (tenant_id, app_id, dashboard_id, revision_number) [unique]
+  }
+}
+
+Table query_job {
+  id text [pk, not null]
+  tenant_id text [not null]
+  app_id text [not null]
+  dataset_id text [not null]
+  requested_by text [not null]
+  job_kind text [not null]
+  status text [not null, default: 'QUEUED']
+  semantic_version bigint [not null]
+  resolved_file_version text
+  query_spec_json jsonb [note: 'Query configuration only; no raw rows, SQL response, or result body.']
+  security_fingerprint text [not null]
+  attempt integer [not null, default: 0]
+  trino_query_id text
+  redis_result_key text [note: 'Reference to an expiring Redis result; never the result itself.']
+  result_expires_at timestamptz
+  error_code text
+  diagnostic_json jsonb [not null, default: `'{}'::jsonb`, note: 'Redacted diagnostics only; no failed CSV rows, Excel cells, or query results.']
+  queued_at timestamptz [not null, default: `now()`]
+  started_at timestamptz
+  completed_at timestamptz
+  deadline_at timestamptz [not null]
+  Note: 'Execution state only. CHECK rules: job_kind is QUERY_HIVE, QUERY_FILE, or INSPECT_FILE; status is QUEUED, RUNNING, SUCCEEDED, FAILED, CANCELLED, or TIMED_OUT; semantic_version > 0; attempt >= 0; query_spec_json is null or a JSON object; diagnostic_json is a JSON object. QUERY_HIVE has no resolved_file_version; QUERY_FILE and INSPECT_FILE require one. QuerySpec is required except for INSPECT_FILE. Results stay outside PostgreSQL.'
+  indexes {
+    (tenant_id, app_id, id) [unique]
+    (tenant_id, app_id, status, queued_at) [name: 'query_job_status_queue_idx']
+  }
+}
+
+// source binding
+Ref dataset_source_fk: dataset.(tenant_id, app_id, data_source_id) > data_source.(tenant_id, app_id, id)
+
+// dataset versions
+Ref file_version_dataset_fk: dataset_file_version.(tenant_id, app_id, dataset_id) > dataset.(tenant_id, app_id, id)
+
+// active version; nullable pointer
+Ref dataset_active_file_version_fk: dataset.(tenant_id, app_id, id, active_file_version) > dataset_file_version.(tenant_id, app_id, dataset_id, file_version)
+
+// field mapping
+Ref dataset_field_dataset_fk: dataset_field.(tenant_id, app_id, dataset_id) > dataset.(tenant_id, app_id, id)
+
+// revision history
+Ref dashboard_revision_dashboard_fk: dashboard_revision.(tenant_id, app_id, dashboard_id) > dashboard.(tenant_id, app_id, id)
+
+// draft pointer; nullable pointer
+Ref dashboard_draft_revision_fk: dashboard.(tenant_id, app_id, id, draft_revision_id) > dashboard_revision.(tenant_id, app_id, dashboard_id, id)
+
+// published pointer; nullable pointer
+Ref dashboard_published_revision_fk: dashboard.(tenant_id, app_id, id, published_revision_id) > dashboard_revision.(tenant_id, app_id, dashboard_id, id)
+
+// execution dataset
+Ref query_job_dataset_fk: query_job.(tenant_id, app_id, dataset_id) > dataset.(tenant_id, app_id, id)
+
+// pinned file version; nullable pointer
+Ref query_job_file_version_fk: query_job.(tenant_id, app_id, dataset_id, resolved_file_version) > dataset_file_version.(tenant_id, app_id, dataset_id, file_version)
+
+// Application rules still required: source/file-version consistency; published revision
+// immutability; field-mapping/parse-options version binding; job idempotency; event retry;
+// legal job transitions; JSON allowlists; log redaction; task metadata retention.

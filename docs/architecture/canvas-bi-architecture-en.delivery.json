@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-architecture-en.architecture.json",
+  "output": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-architecture-en.html",
+  "specification": {
+    "sha256": "a58ced41d9366245d3d641d4e03c70837431858ed9a7bc8be9c411886d040c05",
+    "bytes": 4970
+  },
+  "artifact": {
+    "sha256": "aea796ea0533acfaf54b7d6f7d1f280269f056be95ea40cb4dff1fd46de193a8",
+    "bytes": 811817
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

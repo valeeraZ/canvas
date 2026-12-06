@@ -345,10 +345,10 @@
           "CAN-016"
         ],
         "scope": "apps/backend/src/worker、packages/storage、apps/web",
-        "change": "CSV/Excel 上传原文件；独立文件 Worker 按需解析、聚合，PG 仅存配置、版本和状态。",
-        "unit": "覆盖版本、金额精度、文件大小限制、取消与临时内容清理。",
-        "live": "上传后首次制图才执行解析，与参考结果对账，再上传新版本仍可追溯旧版本。",
-        "perf": "记录首次解析延迟、峰值内存和缓存命中开销；若 Worker 超出预算，按 D11 用同一文件和资源限制对比 Node.js 与 Go。"
+        "change": "按 D12 在 Node.js File worker 嵌入 DuckDB。接受固定版本的 Parquet、CSV 和 Excel 原文件，按字段映射及有效授权执行有界查询。PG 仅存元数据。",
+        "unit": "覆盖 Parquet DECIMAL、日期、权限过滤、CSV 列类型、Excel 工作表、对象版本及取消后的临时文件和连接清理。",
+        "live": "通过 S3 上传样例文件并从画布制图；将同口径的月度地区收入与参考 SQL 对账。使用不同权限会话复核结果，再上传新版本验证旧版本绑定。",
+        "perf": "在固定 pod 资源和并发下记录 Parquet 投影与过滤的读取字节数、P95、峰值内存、临时磁盘和取消耗时；与 CSV 首次查询对照。"
       }
     ]
   }

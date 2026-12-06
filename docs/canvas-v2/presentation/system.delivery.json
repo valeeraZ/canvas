@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c7a21eaa-2a96-4ec0-8179-b153abe17953",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/sylvain/Work/canvas/docs/canvas-v2/presentation/system.json",
+  "output": "/Users/sylvain/Work/canvas/docs/canvas-v2/presentation/system.html",
+  "specification": {
+    "sha256": "23c8c13abe7d5e6e9dbd9b6e6168faab6dd690fae4f617d3fa7c1ee99353d5dd",
+    "bytes": 4448
+  },
+  "artifact": {
+    "sha256": "dcb0bacd43d08c4b32df6837e5b0782749a3737fe87d7deb798b96771665b973",
+    "bytes": 845372
+  }
+}

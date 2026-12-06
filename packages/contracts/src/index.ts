@@ -30,3 +30,4 @@ export type {
 export type { RealtimeEvent, RealtimeTopic } from "./events";
 export type { AppContext } from "./app-context";
 export type { VisibleDashboard, SelectedDashboard } from "./embed-viewer";
+export * as v2 from "./v2.js";

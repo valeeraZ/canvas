@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario B · Upload a CSV or Excel file",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      720
+    ]
+  },
+  "participants": [
+    {
+      "id": "runtime",
+      "type": "frontend",
+      "label": "Browser",
+      "sublabel": "upload form"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Canvas API",
+      "sublabel": "streaming upload"
+    },
+    {
+      "id": "s3",
+      "type": "cloud",
+      "label": "S3-compatible",
+      "sublabel": "original file bytes"
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "file references"
+    },
+    {
+      "id": "kafka",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "metadata events"
+    }
+  ],
+  "messages": [
+    {
+      "id": "upload",
+      "to": "api",
+      "y": 170,
+      "label": "Upload: sales.csv bytes + filename + MIME type",
+      "variant": "emphasis",
+      "from": "runtime"
+    },
+    {
+      "id": "put",
+      "to": "s3",
+      "y": 250,
+      "label": "PUT object: tenant/app/ds_sales_upload/fv_01/sales.csv",
+      "variant": "emphasis",
+      "from": "api"
+    },
+    {
+      "id": "object-ref",
+      "to": "api",
+      "y": 330,
+      "label": "ObjectRef: bucket / key / versionId or ETag",
+      "variant": "return",
+      "from": "s3"
+    },
+    {
+      "id": "record",
+      "to": "pg",
+      "y": 410,
+      "label": "INSERT fileVersion=fv_01; inspectionState=UNINSPECTED",
+      "variant": "default",
+      "from": "api"
+    },
+    {
+      "id": "event",
+      "to": "kafka",
+      "y": 490,
+      "label": "FileAvailable JSON: datasetId + fileVersion + objectRef",
+      "variant": "dashed",
+      "from": "api"
+    },
+    {
+      "id": "receipt",
+      "to": "runtime",
+      "y": 570,
+      "label": "Upload receipt: ds_sales_upload / fv_01 / UNINSPECTED",
+      "variant": "return",
+      "from": "api"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Stored in S3",
+      "items": [
+        "CSV: order_date,country,revenue + original record bytes",
+        "Excel: original sales.xlsx; sheet selection is parse metadata",
+        "Object keys are immutable; replacements create a new fileVersion"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Stored in PostgreSQL",
+      "items": [
+        "dataset_file_version: bucket, object_key, size, format, parse_options",
+        "Dataset + stable field IDs + chart configuration; no data rows",
+        "Initial field inspection occurs on first chart setup when requested"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Upload boundary",
+      "items": [
+        "No full profiling, aggregate computation or source-row preview on upload",
+        "Kafka carries metadata events; never file bytes or query result rows",
+        "Kafka publishing requires retry/outbox handling; not atomic with SQL"
+      ]
+    }
+  ]
+}

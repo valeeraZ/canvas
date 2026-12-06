@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "schemaVersion": 1,
+    "id": "ds_sales",
+    "semanticVersion": 1,
+    "fields": [
+      { "id": "field_region", "name": "Region", "logicalType": "STRING" },
+      { "id": "field_sale_date", "name": "Sale date", "logicalType": "DATE" },
+      { "id": "field_revenue", "name": "Revenue", "logicalType": "DECIMAL", "precision": 20, "scale": 2, "encoding": "decimal-string" }
+    ]
+  },
+  "canvas": {
+    "schemaVersion": 1,
+    "id": "canvas_sales",
+    "revisionId": "rev_sales_1",
+    "title": "Sales overview",
+    "layout": { "columns": 12, "rowHeight": 64 },
+    "widgets": [
+      {
+        "id": "widget_regional_revenue",
+        "title": "Revenue by region",
+        "layout": { "x": 0, "y": 0, "w": 8, "h": 5 },
+        "querySpec": {
+          "schemaVersion": 1,
+          "datasetId": "ds_sales",
+          "semanticVersion": 1,
+          "dimensions": [{ "fieldId": "field_region" }],
+          "measures": [{ "id": "metric_revenue_sum", "fieldId": "field_revenue", "aggregation": "SUM" }],
+          "filters": [{ "fieldId": "field_sale_date", "operator": "GTE", "value": "2026-10-01" }],
+          "orderBy": [{ "outputId": "metric_revenue_sum", "direction": "DESC" }],
+          "limit": 100
+        }
+      }
+    ]
+  },
+  "result": {
+    "schemaVersion": 1,
+    "status": "SUCCEEDED",
+    "columns": [
+      { "id": "field_region", "name": "Region", "logicalType": "STRING" },
+      { "id": "metric_revenue_sum", "name": "Total revenue", "logicalType": "DECIMAL", "precision": 38, "scale": 2, "encoding": "decimal-string" }
+    ],
+    "rows": [["North", "9007199254740993.07"], ["South", "250.00"]],
+    "rowCount": 2,
+    "truncated": false
+  }
+}

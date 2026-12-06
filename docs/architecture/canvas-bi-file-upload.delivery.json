@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-upload.v4.sequence.json",
+  "output": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-upload.html",
+  "specification": {
+    "sha256": "8d9bd7b475eb1c17e54985f4e75c8beddd9f8f4ae5fd0f01757080e9c97ceaec",
+    "bytes": 2774
+  },
+  "artifact": {
+    "sha256": "a3c82eb95f7161880b986302155f3767d8bb2e25285006015c8e140218743b66",
+    "bytes": 803118
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario C · View an uploaded-file chart",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1380,
+      540
+    ]
+  },
+  "participants": [
+    {
+      "id": "runtime",
+      "type": "frontend",
+      "label": "Chart Runtime",
+      "sublabel": "Portal / React SDK"
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "API + Coordinator",
+      "sublabel": "our backend modules"
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "trusted references"
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "Streams + short TTL"
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "File Query Worker",
+      "sublabel": "isolated process"
+    },
+    {
+      "id": "s3",
+      "type": "cloud",
+      "label": "S3-compatible",
+      "sublabel": "CSV / Excel bytes"
+    }
+  ],
+  "messages": [
+    {
+      "id": "queryspec",
+      "to": "query",
+      "y": 160,
+      "label": "QuerySpec: ds_sales_upload / country / SUM(revenue)",
+      "variant": "emphasis",
+      "from": "runtime"
+    },
+    {
+      "id": "trusted-ref",
+      "to": "pg",
+      "y": 197,
+      "label": "Resolve fv_01, field mappings and security scope",
+      "variant": "security",
+      "from": "query"
+    },
+    {
+      "id": "dispatch",
+      "to": "redis",
+      "y": 239,
+      "label": "XADD QUERY_FILE: jobId + fileVersion + QuerySpec",
+      "variant": "default",
+      "from": "query"
+    },
+    {
+      "id": "claim",
+      "to": "worker",
+      "y": 281,
+      "label": "Worker claims job; verifies trusted metadata",
+      "variant": "default",
+      "from": "redis"
+    },
+    {
+      "id": "read",
+      "to": "s3",
+      "y": 323,
+      "label": "GET original object: sales.csv or sales.xlsx",
+      "variant": "emphasis",
+      "from": "worker"
+    },
+    {
+      "id": "parse",
+      "to": "worker",
+      "y": 365,
+      "label": "File bytes → temporary typed rows → filter / SUM",
+      "variant": "return",
+      "from": "s3"
+    },
+    {
+      "id": "cache-result",
+      "to": "redis",
+      "y": 407,
+      "label": "SET result: QueryResult columns + rows; short TTL",
+      "variant": "default",
+      "from": "worker"
+    },
+    {
+      "id": "return",
+      "to": "runtime",
+      "y": 449,
+      "label": "QueryResult: [[\"JP\",\"250.00\"],[\"CN\",\"200.00\"]]",
+      "variant": "return",
+      "from": "query"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Task contract",
+      "items": [
+        "kind=QUERY_FILE; jobId=job_101; fileVersion=fv_01",
+        "schemaVersion=1; datasetId=ds_sales_upload; semanticVersion=3",
+        "securityContextRef is server-resolved; no client S3 paths"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Worker memory / temporary disk",
+      "items": [
+        "order_date:date; country:string; revenue:decimal(18,2)",
+        "Read only on chart setup / view; bound file size, memory and deadlines",
+        "No registered Trino table; PostgreSQL stores job state, not rows"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Result delivery",
+      "items": [
+        "Coordinator reads the short-lived result and checks access again",
+        "Cache hit bypasses Worker; key includes scope, query and fv_01",
+        "QueryResult: typed columns + aggregate rows; decimals encoded as strings"
+      ]
+    }
+  ]
+}

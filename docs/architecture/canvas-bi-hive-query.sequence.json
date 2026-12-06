@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Scenario A · View a Hive chart",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      720
+    ]
+  },
+  "participants": [
+    {
+      "id": "runtime",
+      "type": "frontend",
+      "label": "Chart Runtime",
+      "sublabel": "Portal / React SDK"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Canvas API",
+      "sublabel": "our backend"
+    },
+    {
+      "id": "query",
+      "type": "backend",
+      "label": "Coordinator",
+      "sublabel": "our backend module"
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "metadata only"
+    },
+    {
+      "id": "trino",
+      "type": "external",
+      "label": "Enterprise Trino",
+      "sublabel": "read-only SQL"
+    },
+    {
+      "id": "hive",
+      "type": "external",
+      "label": "Enterprise Hive",
+      "sublabel": "DBA-managed tables"
+    }
+  ],
+  "messages": [
+    {
+      "id": "definition",
+      "to": "api",
+      "y": 170,
+      "label": "GET published DashboardDefinition",
+      "variant": "default",
+      "from": "runtime"
+    },
+    {
+      "id": "chart-request",
+      "to": "query",
+      "y": 230,
+      "label": "QuerySpec: ds_orders / country / SUM(revenue)",
+      "variant": "emphasis",
+      "from": "runtime"
+    },
+    {
+      "id": "metadata",
+      "to": "pg",
+      "y": 290,
+      "label": "Resolve fields, semanticVersion=3, access scope",
+      "variant": "security",
+      "from": "query"
+    },
+    {
+      "id": "mapping",
+      "to": "query",
+      "y": 350,
+      "label": "Trusted mapping: hive.analytics.orders",
+      "variant": "return",
+      "from": "pg"
+    },
+    {
+      "id": "sql",
+      "to": "trino",
+      "y": 410,
+      "label": "SELECT country, SUM(revenue) ... GROUP BY country",
+      "variant": "emphasis",
+      "from": "query"
+    },
+    {
+      "id": "table-scan",
+      "to": "hive",
+      "y": 470,
+      "label": "Read order_date DATE, country VARCHAR, revenue DECIMAL",
+      "variant": "default",
+      "from": "trino"
+    },
+    {
+      "id": "typed-results",
+      "to": "query",
+      "y": 530,
+      "label": "Trino result: columns + typed aggregate rows",
+      "variant": "return",
+      "from": "trino"
+    },
+    {
+      "id": "result",
+      "to": "runtime",
+      "y": 590,
+      "label": "QueryResult: [[\"JP\",\"250.00\"],[\"CN\",\"200.00\"]]",
+      "variant": "return",
+      "from": "query"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "QuerySpec → SQL",
+      "items": [
+        "schemaVersion=1; datasetId=ds_orders; semanticVersion=3",
+        "dimension: field_country; measure: SUM(field_revenue)",
+        "filter: field_order_date >= 2026-10-01; limit: 1000"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Result contract",
+      "items": [
+        "columns: field_country:string; metric_revenue_sum:decimal",
+        "Decimal values use strings; status=SUCCEEDED; rowCount=2",
+        "The Runtime applies VizSpec: bar / x=country / y=revenue_sum"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Execution boundary",
+      "items": [
+        "Coordinator can run inside the API deployment",
+        "Redis: short-lived scoped cache / quotas / request deduplication",
+        "No source rows in PostgreSQL; no schema or table creation"
+      ]
+    }
+  ]
+}

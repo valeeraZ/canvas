@@ -1,0 +1,159 @@
+{
+  "status": "delivered-proposed-design",
+  "language": "en",
+  "blueprint": {
+    "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-blueprint.html",
+    "sha256": "222acfdb2532871ec536118dd4493af1ad39b88089a0b6f3554c6368428e93ab",
+    "bytes": 3405573
+  },
+  "blueprint_checks": {
+    "self_contained": true,
+    "views": 5,
+    "contract_examples": 16,
+    "embedded_html_matches_delivered_artifacts": true,
+    "english_authored_text": true,
+    "javascript_syntax": "passed",
+    "CUA_smoke_test": [
+      "five tabs render the corresponding diagrams",
+      "Contract examples opens and expands source schema and QuerySpec",
+      "ER table inspection and full fields view work"
+    ],
+    "preview": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-blueprint.preview.jpg"
+  },
+  "diagrams": [
+    {
+      "diagram_type": "architecture",
+      "specification": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-architecture-en.architecture.json",
+        "sha256": "a58ced41d9366245d3d641d4e03c70837431858ed9a7bc8be9c411886d040c05",
+        "bytes": 4970
+      },
+      "artifact": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-architecture-en.html",
+        "sha256": "aea796ea0533acfaf54b7d6f7d1f280269f056be95ea40cb4dff1fd46de193a8",
+        "bytes": 811817
+      },
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "passed",
+      "browser_receipt": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-architecture-en.visual-check.json",
+      "visual_review": "passed",
+      "visual_review_scope": [
+        "2048x1320 light screenshot",
+        "1440x900 dark screenshot"
+      ],
+      "correction_rounds": 0
+    },
+    {
+      "diagram_type": "sequence",
+      "specification": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-hive-query.v4.sequence.json",
+        "sha256": "473d30e9f18def187f0a723836765a2436a99796e7387d9c466244bf2e578e3f",
+        "bytes": 3125
+      },
+      "artifact": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-hive-query.html",
+        "sha256": "ce406217a40fd0a48bc1da185c94635423388898b0c8d9d5c7d4bd3f7b8f9af1",
+        "bytes": 804570
+      },
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "passed",
+      "browser_receipt": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-hive-query.visual-check.json",
+      "visual_review": "passed",
+      "visual_review_scope": [
+        "2048x1320 light screenshot",
+        "1440x900 dark screenshot"
+      ],
+      "correction_rounds": 1
+    },
+    {
+      "diagram_type": "sequence",
+      "specification": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-upload.v4.sequence.json",
+        "sha256": "8d9bd7b475eb1c17e54985f4e75c8beddd9f8f4ae5fd0f01757080e9c97ceaec",
+        "bytes": 2774
+      },
+      "artifact": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-upload.html",
+        "sha256": "a3c82eb95f7161880b986302155f3767d8bb2e25285006015c8e140218743b66",
+        "bytes": 803118
+      },
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "passed",
+      "browser_receipt": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-upload.visual-check.json",
+      "visual_review": "passed",
+      "visual_review_scope": [
+        "2048x1320 light screenshot",
+        "1440x900 dark screenshot"
+      ],
+      "correction_rounds": 1
+    },
+    {
+      "diagram_type": "sequence",
+      "specification": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-query.v4.sequence.json",
+        "sha256": "5b59e0901814b3bc972749e73e252d8b12ad31ea22120a55413eac8607b9ff34",
+        "bytes": 3339
+      },
+      "artifact": {
+        "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-query.html",
+        "sha256": "a543974696f68a5ffd7ced51082da3934105508a432232bba602b08caefe0be7",
+        "bytes": 805943
+      },
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "passed",
+      "browser_receipt": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-file-query.visual-check.json",
+      "visual_review": "passed",
+      "visual_review_scope": [
+        "2048x1320 light screenshot",
+        "1440x900 dark screenshot"
+      ],
+      "correction_rounds": 1
+    }
+  ],
+  "metadata_schema": {
+    "dbml": {
+      "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata.dbml",
+      "sha256": "02044a584b49c1a579c89bf20d2a8d428b432affbb9b627d8318af4fb92402bd",
+      "bytes": 9235
+    },
+    "er_diagram": {
+      "path": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata-er.html",
+      "sha256": "6f8166c4c70b0ed1d3e8441a4dc3c2185abbf8dee99e0250222792205db02e95",
+      "bytes": 44685
+    },
+    "checks": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-metadata.checks.json",
+    "tables": 7,
+    "columns": 94,
+    "foreign_keys": 9,
+    "dbml_parser": "unavailable; official syntax and static consistency checked"
+  },
+  "database_execution": "none; metadata schema remains a review proposal"
+}

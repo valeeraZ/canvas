@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-hive-query.v4.sequence.json",
+  "output": "/Users/sylvain/Work/canvas/docs/architecture/canvas-bi-hive-query.html",
+  "specification": {
+    "sha256": "473d30e9f18def187f0a723836765a2436a99796e7387d9c466244bf2e578e3f",
+    "bytes": 3125
+  },
+  "artifact": {
+    "sha256": "ce406217a40fd0a48bc1da185c94635423388898b0c8d9d5c7d4bd3f7b8f9af1",
+    "bytes": 804570
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}
