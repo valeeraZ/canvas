@@ -4,12 +4,12 @@
 
 ## 在新对话中继续
 
-打开本仓库，运行以下命令。看板使用 Python 3.9+ 标准库，支持 macOS 和 Linux。查询进度无需启动产品服务。
+打开本仓库，运行以下命令。看板使用 Node.js 内置模块，支持 Node 22 LTS（22.13 起）和 Node 24 LTS，无需安装 npm 包。查询进度无需启动产品服务。
 
 ```sh
-python3 tools/canvas_board.py check
-python3 tools/canvas_board.py next
-python3 tools/canvas_board.py list
+node tools/canvas-board.mjs check
+node tools/canvas-board.mjs next
+node tools/canvas-board.mjs list
 ```
 
 `next` 先列已有工作和外部阻塞，再按试点优先级列出依赖已完成的工单。接手进行中的任务时先 `show`，读取上一条记录指定的代码位置、验证结果和下一步。各工单按依赖图推进，编号只用于定位。试点输入不足时继续独立就绪的技术工单。
@@ -18,7 +18,7 @@ python3 tools/canvas_board.py list
 
 > 继续 Canvas v2。读项目入口，运行看板 check 和 next，接续已有实施记录，或领取第一张可执行的试点工单。按工单的验收方法实现和验证，结束时写回证据与下一步。
 
-本机 pstack 的 `multi-phase-plan` 和 `sequence-verifiable-units` 用于按独立证据拆票。用 `session-pickup` 接续时，pstack 的本机 checkpoint 定位上次交接，Git 看板给出之后的最新状态。在其他机器可直接通过本页和命令恢复。看板自身的回归测试命令为 `python3 tools/tests/test_canvas_board.py`；测试在临时目录运行。
+本机 pstack 的 `multi-phase-plan` 和 `sequence-verifiable-units` 用于按独立证据拆票。用 `session-pickup` 接续时，pstack 的本机 checkpoint 定位上次交接，Git 看板给出之后的最新状态。在其他机器可直接通过本页和命令恢复。看板自身的回归测试命令为 `node --test tools/tests/test-canvas-board.mjs`；测试在临时目录运行。
 
 ## 工作分别记在哪里
 
@@ -56,12 +56,12 @@ python3 tools/canvas_board.py list
 以下是命令格式。占位内容应替换成实际结果。
 
 ```sh
-python3 tools/canvas_board.py show CAN-002
-python3 tools/canvas_board.py start CAN-002 --owner '<负责人>' '工作树、分支和第一步'
-python3 tools/canvas_board.py note CAN-002 '已改文件；验证命令及结果；下一步'
-python3 tools/canvas_board.py block CAN-002 '阻塞原因、所需输入、恢复条件'
-python3 tools/canvas_board.py resume CAN-002 '收到的输入与下一步'
-python3 tools/canvas_board.py done CAN-002 '交付提交或证据位置' --unit '命令和结果' --live '真实入口和观察结果' --perf '基线、实测和结论'
+node tools/canvas-board.mjs show CAN-002
+node tools/canvas-board.mjs start CAN-002 --owner '<负责人>' '工作树、分支和第一步'
+node tools/canvas-board.mjs note CAN-002 '已改文件；验证命令及结果；下一步'
+node tools/canvas-board.mjs block CAN-002 '阻塞原因、所需输入、恢复条件'
+node tools/canvas-board.mjs resume CAN-002 '收到的输入与下一步'
+node tools/canvas-board.mjs done CAN-002 '交付提交或证据位置' --unit '命令和结果' --live '真实入口和观察结果' --perf '基线、实测和结论'
 ```
 
 新增 feature 时在 `backlog.json` 分配新的 F 编号和用户结果，新增 ticket 时在所属 feature 下沿用现有字段并分配未使用的 CAN 编号。写清前置 ticket 和三个可观察的验收条件，运行 `check`。它会拒绝重复编号、缺失引用、循环依赖和非法状态。已开工的 ticket 保留编号与历史；验收后出现新需求或回归，另开关联票。

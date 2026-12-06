@@ -9,3 +9,5 @@ coverage/
 .superpowers/
 **/.env
 !**/.env.example
+/docs/canvas-v2/implementation/.canvas-board-lock.sqlite*
+/docs/canvas-v2/implementation/.canvas-board-*.tmp
