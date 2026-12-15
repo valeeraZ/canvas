@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-planner-20261214-234000/semantic.json",
+    "sha256": "19b3efd6402df4b478322ba4242fd30c0f081bd946e5364b441147eecfc4bce8",
+    "bytes": 4473
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-planner-20261214-234000/semantic.html",
+    "sha256": "025182057e2c92f26ad64206f4a9b616f48e77998eea71a7d9eb3def01297fc6",
+    "bytes": 859288
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-planner-20261214-234000/semantic.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=94090, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-planner-20261214-234000/semantic.finalize.json",
+    "summaryReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-planner-20261214-234000/semantic.finalize-summary.json",
+    "browserCheckReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-planner-20261214-234000/semantic.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 487,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

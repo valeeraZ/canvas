@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-14T15:40:00.532Z",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json"
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/sylvain/.nvm/versions/node/v24.10.0/bin/node",
+        "/Users/sylvain/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "e085e9fa-a921-4caa-9061-f5609d54ac3c",
+        "stage": "input",
+        "type": "architecture",
+        "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json",
+        "output": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.html",
+        "error": "Could not read delivery input \"/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json\": ENOENT: no such file or directory, open '/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json'",
+        "diagnostics": [
+          {
+            "code": "input/read",
+            "severity": "error",
+            "message": "Input could not be read: ENOENT: no such file or directory, open '/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json'",
+            "subject": {
+              "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json"
+            },
+            "evidence": {
+              "systemCode": "ENOENT",
+              "reason": "ENOENT: no such file or directory, open '/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json'"
+            },
+            "supportedFixes": [
+              "provide one readable JSON input file"
+            ]
+          }
+        ],
+        "provenance": "absent"
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "input/read",
+      "severity": "error",
+      "message": "Input could not be read: ENOENT: no such file or directory, open '/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json'",
+      "subject": {
+        "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json"
+      },
+      "evidence": {
+        "systemCode": "ENOENT",
+        "reason": "ENOENT: no such file or directory, open '/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json'"
+      },
+      "supportedFixes": [
+        "provide one readable JSON input file"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.finalize.json",
+    "summaryReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-14T15:40:00.636Z",
+  "durationMs": 103,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}

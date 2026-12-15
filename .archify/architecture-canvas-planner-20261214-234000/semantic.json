@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "From a typed request to a governed execution plan",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-planner-20261214-234000/semantic.html"
+  },
+  "components": [
+    {
+      "id": "spec",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "QuerySpec",
+      "sublabel": "IDs and parameters",
+      "type": "frontend",
+      "brand": "typescript"
+    },
+    {
+      "id": "bind",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Resolver",
+      "sublabel": "Fields and types",
+      "type": "backend"
+    },
+    {
+      "id": "model",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Model registry",
+      "sublabel": "Metrics and grain",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "scope",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Scope guard",
+      "sublabel": "Rows and columns",
+      "type": "security"
+    },
+    {
+      "id": "policy",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas OPA",
+      "sublabel": "Current decision",
+      "type": "security"
+    },
+    {
+      "id": "grain",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Grain planner",
+      "sublabel": "Joins, LOD, windows",
+      "type": "backend"
+    },
+    {
+      "id": "cap",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Source profile",
+      "sublabel": "Limits and dialect",
+      "type": "database"
+    },
+    {
+      "id": "plan",
+      "pos": [
+        896,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Logical plan",
+      "sublabel": "Typed operators",
+      "type": "backend"
+    },
+    {
+      "id": "adapter",
+      "pos": [
+        608,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Adapter",
+      "sublabel": "Bindings and cost",
+      "type": "backend",
+      "brand": "typescript"
+    },
+    {
+      "id": "sql",
+      "pos": [
+        320,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Trino",
+      "sublabel": "Warehouse query",
+      "type": "backend"
+    },
+    {
+      "id": "duck",
+      "pos": [
+        608,
+        556
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DuckDB",
+      "sublabel": "File query",
+      "type": "backend"
+    },
+    {
+      "id": "result",
+      "pos": [
+        320,
+        556
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "QueryResult",
+      "sublabel": "Values and lineage",
+      "type": "frontend"
+    }
+  ],
+  "connections": [
+    {
+      "id": "spec-bind",
+      "from": "spec",
+      "to": "bind",
+      "label": "Parse"
+    },
+    {
+      "id": "model-bind",
+      "from": "model",
+      "to": "bind",
+      "label": "Resolve"
+    },
+    {
+      "id": "bind-scope",
+      "from": "bind",
+      "to": "scope",
+      "label": "Check"
+    },
+    {
+      "id": "policy-scope",
+      "from": "policy",
+      "to": "scope",
+      "label": "Enforce",
+      "variant": "security"
+    },
+    {
+      "id": "scope-grain",
+      "from": "scope",
+      "to": "grain",
+      "label": "Allowed",
+      "variant": "security"
+    },
+    {
+      "id": "cap-grain",
+      "from": "cap",
+      "to": "grain",
+      "label": "Constrain"
+    },
+    {
+      "id": "grain-plan",
+      "from": "grain",
+      "to": "plan",
+      "label": "Validate"
+    },
+    {
+      "id": "plan-adapter",
+      "from": "plan",
+      "to": "adapter",
+      "label": "Lower",
+      "variant": "emphasis"
+    },
+    {
+      "id": "adapter-sql",
+      "from": "adapter",
+      "to": "sql",
+      "label": "SQL"
+    },
+    {
+      "id": "adapter-duck",
+      "from": "adapter",
+      "to": "duck",
+      "label": "File plan"
+    },
+    {
+      "id": "sql-result",
+      "from": "sql",
+      "to": "result",
+      "label": "Normalize"
+    },
+    {
+      "id": "duck-result",
+      "from": "duck",
+      "to": "result",
+      "label": "Normalize"
+    }
+  ]
+}

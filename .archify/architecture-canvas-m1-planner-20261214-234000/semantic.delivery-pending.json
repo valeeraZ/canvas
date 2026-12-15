@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "e085e9fa-a921-4caa-9061-f5609d54ac3c",
+  "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.json",
+  "output": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-planner-20261214-234000/semantic.html"
+}

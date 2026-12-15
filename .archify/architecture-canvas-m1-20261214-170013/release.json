@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Who consumes each version",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-20261214-170013/release.html"
+  },
+  "components": [
+    {
+      "id": "spec",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "OpenAPI v1",
+      "sublabel": "Schemas and errors",
+      "type": "backend"
+    },
+    {
+      "id": "test",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Contract tests",
+      "sublabel": "Fixtures and diffs",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "client",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Typed client",
+      "sublabel": "Versioned package",
+      "type": "frontend",
+      "brand": "typescript"
+    },
+    {
+      "id": "sdk",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "React SDK",
+      "sublabel": "Optional package",
+      "type": "frontend",
+      "brand": "react"
+    },
+    {
+      "id": "app",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas Web",
+      "sublabel": "Next.js portal",
+      "type": "frontend",
+      "brand": "next-js"
+    },
+    {
+      "id": "ref",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Non-FRAME UI",
+      "sublabel": "No private SDK",
+      "type": "external"
+    },
+    {
+      "id": "api",
+      "pos": [
+        32,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Pilot environment",
+      "type": "backend",
+      "brand": "node-js"
+    }
+  ],
+  "connections": [
+    {
+      "id": "spec-test",
+      "from": "spec",
+      "to": "test",
+      "label": "Verify",
+      "variant": "emphasis"
+    },
+    {
+      "id": "test-client",
+      "from": "test",
+      "to": "client",
+      "label": "Publish",
+      "variant": "emphasis"
+    },
+    {
+      "id": "client-sdk",
+      "from": "client",
+      "to": "sdk",
+      "label": "Import"
+    },
+    {
+      "id": "client-app",
+      "from": "client",
+      "to": "app",
+      "label": "Use"
+    },
+    {
+      "id": "test-ref",
+      "from": "test",
+      "to": "ref",
+      "label": "Replay"
+    },
+    {
+      "id": "ref-api",
+      "from": "ref",
+      "to": "api",
+      "label": "HTTP"
+    }
+  ]
+}

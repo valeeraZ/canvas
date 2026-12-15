@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.json",
+    "sha256": "cdcea451aca78422ce3d1b4a7404fcc086ecabbf69fa49359c8ff8c75f2b380c",
+    "bytes": 4197
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.html",
+    "sha256": "31d2af02d4a9bcfaf7f55eb681adef357632b2531a106d1ff532ff23f1f731bf",
+    "bytes": 863525
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=58044, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.finalize.json",
+    "summaryReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.finalize-summary.json",
+    "browserCheckReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 443,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

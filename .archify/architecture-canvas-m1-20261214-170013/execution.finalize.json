@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-14T09:01:13.796Z",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.json",
+    "sha256": "1da22df36e168483d2544fc7e271b2187b7de442ab176c50c105a7e2ef24904a",
+    "bytes": 3409
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+    "sha256": "71235f5f58a67ba9d158481aa556eff10fec23c394b8b86f4cee7bdf70b7f437",
+    "bytes": 853759
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/sylvain/.nvm/versions/node/v24.10.0/bin/node",
+        "/Users/sylvain/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.json",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "1da22df36e168483d2544fc7e271b2187b7de442ab176c50c105a7e2ef24904a",
+          "bytes": 3409
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 250,
+      "command": [
+        "/Users/sylvain/.nvm/versions/node/v24.10.0/bin/node",
+        "/Users/sylvain/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.json",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "80a0cd45-bfaa-4a2f-8e9a-eabcdbd7a689",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.json",
+        "output": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+        "specification": {
+          "sha256": "1da22df36e168483d2544fc7e271b2187b7de442ab176c50c105a7e2ef24904a",
+          "bytes": 3409
+        },
+        "artifact": {
+          "sha256": "71235f5f58a67ba9d158481aa556eff10fec23c394b8b86f4cee7bdf70b7f437",
+          "bytes": 853759
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 101,
+      "command": [
+        "/Users/sylvain/.nvm/versions/node/v24.10.0/bin/node",
+        "/Users/sylvain/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+        "artifact": {
+          "sha256": "71235f5f58a67ba9d158481aa556eff10fec23c394b8b86f4cee7bdf70b7f437",
+          "bytes": 853759
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 83.7,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.5,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 96,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1316.25,
+            "actualBudgetPx": 1316.25,
+            "actualReaderWidth": 1346.25,
+            "desiredReaderWidth": 1346.25,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "query-resolve",
+              "from": "query",
+              "to": "resolve"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 7.5,
+            "semanticTextCount": 26
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "80a0cd45-bfaa-4a2f-8e9a-eabcdbd7a689"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 26,
+      "command": [
+        "/Users/sylvain/.nvm/versions/node/v24.10.0/bin/node",
+        "/Users/sylvain/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "80a0cd45-bfaa-4a2f-8e9a-eabcdbd7a689",
+        "artifact": {
+          "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html",
+          "sha256": "71235f5f58a67ba9d158481aa556eff10fec23c394b8b86f4cee7bdf70b7f437",
+          "bytes": 853759
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=55834, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "execution.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=55834, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=55834, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.finalize.json",
+    "summaryReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.finalize-summary.json",
+    "browserCheckReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-20261214-170013/execution.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-14T09:01:14.264Z",
+  "durationMs": 467,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}

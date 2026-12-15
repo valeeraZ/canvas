@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How the engine selects a data source",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-20261214-170013/execution.html"
+  },
+  "components": [
+    {
+      "id": "query",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "QuerySpec",
+      "sublabel": "Typed request",
+      "type": "backend",
+      "brand": "typescript"
+    },
+    {
+      "id": "resolve",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Field resolver",
+      "sublabel": "Version and types",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "schema",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "Field definitions",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "plan",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Logical plan",
+      "sublabel": "Restrict, then group",
+      "type": "backend"
+    },
+    {
+      "id": "opa",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas OPA",
+      "sublabel": "Rows and columns",
+      "type": "security"
+    },
+    {
+      "id": "worker",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Query worker",
+      "sublabel": "Approved binding",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "hive",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Trino",
+      "sublabel": "Enterprise tables",
+      "type": "backend"
+    },
+    {
+      "id": "duck",
+      "pos": [
+        1184,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DuckDB",
+      "sublabel": "CSV, XLSX, Parquet",
+      "type": "backend"
+    },
+    {
+      "id": "svc",
+      "pos": [
+        896,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Service API",
+      "sublabel": "Approved endpoint",
+      "type": "external"
+    }
+  ],
+  "connections": [
+    {
+      "id": "query-resolve",
+      "from": "query",
+      "to": "resolve",
+      "label": "Validate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "resolve-schema",
+      "from": "resolve",
+      "to": "schema",
+      "label": "Lookup"
+    },
+    {
+      "id": "resolve-plan",
+      "from": "resolve",
+      "to": "plan",
+      "label": "Fields",
+      "variant": "emphasis"
+    },
+    {
+      "id": "opa-plan",
+      "from": "opa",
+      "to": "plan",
+      "label": "Policy",
+      "variant": "security"
+    },
+    {
+      "id": "plan-worker",
+      "from": "plan",
+      "to": "worker",
+      "label": "Compile",
+      "variant": "emphasis"
+    },
+    {
+      "id": "worker-hive",
+      "from": "worker",
+      "to": "hive",
+      "label": "SQL"
+    },
+    {
+      "id": "worker-duck",
+      "from": "worker",
+      "to": "duck",
+      "label": "Scan"
+    },
+    {
+      "id": "worker-svc",
+      "from": "worker",
+      "to": "svc",
+      "label": "Fetch"
+    }
+  ]
+}

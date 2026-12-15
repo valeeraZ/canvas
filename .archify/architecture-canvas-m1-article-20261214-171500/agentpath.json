@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How an agent proposes a chart for review",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-article-20261214-171500/agentpath.html"
+  },
+  "components": [
+    {
+      "id": "user",
+      "pos": [
+        32,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Analyst",
+      "sublabel": "Question and scope",
+      "type": "external"
+    },
+    {
+      "id": "agent",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Agent service",
+      "sublabel": "Approved tools",
+      "type": "backend",
+      "brand": "typescript"
+    },
+    {
+      "id": "gov",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Validate each call",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "opa",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas OPA",
+      "sublabel": "Current grants",
+      "type": "security"
+    },
+    {
+      "id": "model",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Approved model",
+      "sublabel": "Draft QuerySpec",
+      "type": "external"
+    },
+    {
+      "id": "job",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Query worker",
+      "sublabel": "Recheck and run",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "review",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Review panel",
+      "sublabel": "Inspect evidence",
+      "type": "frontend",
+      "brand": "react"
+    },
+    {
+      "id": "save",
+      "pos": [
+        1184,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Draft API",
+      "sublabel": "Check edit rights",
+      "type": "backend",
+      "brand": "node-js"
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-agent",
+      "from": "user",
+      "to": "agent",
+      "label": "Ask",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agent-gov",
+      "from": "agent",
+      "to": "gov",
+      "label": "Tool call",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gov-opa",
+      "from": "gov",
+      "to": "opa",
+      "label": "Decide",
+      "variant": "security"
+    },
+    {
+      "id": "agent-model",
+      "from": "agent",
+      "to": "model",
+      "label": "If enabled",
+      "variant": "security"
+    },
+    {
+      "id": "gov-job",
+      "from": "gov",
+      "to": "job",
+      "label": "If allowed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "job-review",
+      "from": "job",
+      "to": "review",
+      "label": "Result",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review-save",
+      "from": "review",
+      "to": "save",
+      "label": "Accept",
+      "variant": "security"
+    }
+  ]
+}

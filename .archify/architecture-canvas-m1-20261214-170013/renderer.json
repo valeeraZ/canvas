@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How a filter change reaches the chart",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-20261214-170013/renderer.html"
+  },
+  "components": [
+    {
+      "id": "filter",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Filter control",
+      "sublabel": "React input",
+      "type": "frontend",
+      "brand": "react"
+    },
+    {
+      "id": "view",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "View controller",
+      "sublabel": "Request generation",
+      "type": "frontend",
+      "brand": "typescript"
+    },
+    {
+      "id": "state",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Draft state",
+      "sublabel": "Fields and filters",
+      "type": "frontend"
+    },
+    {
+      "id": "call",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "API client",
+      "sublabel": "Validate response",
+      "type": "frontend",
+      "brand": "typescript"
+    },
+    {
+      "id": "bff",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "FRAME server",
+      "sublabel": "Delegated session",
+      "type": "backend",
+      "brand": "next-js"
+    },
+    {
+      "id": "model",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "View model",
+      "sublabel": "Authorized values",
+      "type": "frontend"
+    },
+    {
+      "id": "chart",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Recharts",
+      "sublabel": "Bar chart",
+      "type": "frontend",
+      "brand": "react"
+    },
+    {
+      "id": "table",
+      "pos": [
+        1184,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "HTML table",
+      "sublabel": "Accessible values",
+      "type": "frontend"
+    }
+  ],
+  "connections": [
+    {
+      "id": "filter-view",
+      "from": "filter",
+      "to": "view",
+      "label": "Change",
+      "variant": "emphasis"
+    },
+    {
+      "id": "view-state",
+      "from": "view",
+      "to": "state",
+      "label": "Update"
+    },
+    {
+      "id": "view-call",
+      "from": "view",
+      "to": "call",
+      "label": "Request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "call-bff",
+      "from": "call",
+      "to": "bff",
+      "label": "Render"
+    },
+    {
+      "id": "call-model",
+      "from": "call",
+      "to": "model",
+      "label": "Current",
+      "variant": "emphasis"
+    },
+    {
+      "id": "model-chart",
+      "from": "model",
+      "to": "chart",
+      "label": "Series"
+    },
+    {
+      "id": "model-table",
+      "from": "model",
+      "to": "table",
+      "label": "Rows"
+    }
+  ]
+}
