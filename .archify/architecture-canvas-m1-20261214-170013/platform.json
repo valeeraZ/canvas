@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How Canvas handles a render request",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-20261214-170013/platform.html"
+  },
+  "components": [
+    {
+      "id": "app",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "FRAME app",
+      "sublabel": "Next.js client",
+      "type": "frontend",
+      "brand": "next-js"
+    },
+    {
+      "id": "host",
+      "pos": [
+        320,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Non-FRAME app",
+      "sublabel": "Registered service",
+      "type": "external"
+    },
+    {
+      "id": "ingress",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Istio ingress",
+      "sublabel": "Managed route",
+      "type": "cloud"
+    },
+    {
+      "id": "dsp",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DSP",
+      "sublabel": "Caller credentials",
+      "type": "security"
+    },
+    {
+      "id": "api",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Fastify on Node.js",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "db",
+      "pos": [
+        608,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "Grants and jobs",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "opa",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas OPA",
+      "sublabel": "Rego policies",
+      "type": "security"
+    },
+    {
+      "id": "work",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Worker pool",
+      "sublabel": "Recheck access",
+      "type": "backend",
+      "brand": "typescript"
+    },
+    {
+      "id": "cache",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Redis",
+      "sublabel": "Scoped results",
+      "type": "database",
+      "brand": "redis"
+    },
+    {
+      "id": "trino",
+      "pos": [
+        1184,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Trino",
+      "sublabel": "Hive queries",
+      "type": "backend"
+    },
+    {
+      "id": "file",
+      "pos": [
+        896,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DuckDB",
+      "sublabel": "Registered files",
+      "type": "backend"
+    }
+  ],
+  "connections": [
+    {
+      "id": "app-ingress",
+      "from": "app",
+      "to": "ingress",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "host-ingress",
+      "from": "host",
+      "to": "ingress",
+      "label": "HTTPS"
+    },
+    {
+      "id": "ingress-api",
+      "from": "ingress",
+      "to": "api",
+      "label": "Route",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-opa",
+      "from": "api",
+      "to": "opa",
+      "label": "Check",
+      "variant": "security"
+    },
+    {
+      "id": "api-db",
+      "from": "api",
+      "to": "db",
+      "label": "Persist"
+    },
+    {
+      "id": "api-work",
+      "from": "api",
+      "to": "work",
+      "label": "Admit",
+      "variant": "dashed"
+    },
+    {
+      "id": "work-cache",
+      "from": "work",
+      "to": "cache",
+      "label": "If valid"
+    },
+    {
+      "id": "work-trino",
+      "from": "work",
+      "to": "trino",
+      "label": "SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "work-file",
+      "from": "work",
+      "to": "file",
+      "label": "Scan"
+    },
+    {
+      "id": "dsp-app",
+      "from": "dsp",
+      "to": "app",
+      "label": "Sign in",
+      "variant": "security"
+    }
+  ]
+}

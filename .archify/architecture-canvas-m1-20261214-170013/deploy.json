@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Which workloads scale independently",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-20261214-170013/deploy.html"
+  },
+  "components": [
+    {
+      "id": "edge",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Istio ingress",
+      "sublabel": "Public API route",
+      "type": "cloud"
+    },
+    {
+      "id": "api",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "API pods",
+      "sublabel": "Fastify on Node.js",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "policy",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "OPA service",
+      "sublabel": "Canvas namespace",
+      "type": "security"
+    },
+    {
+      "id": "store",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "Job ID and lease",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "queue",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Worker pods",
+      "sublabel": "pg-boss consumers",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "files",
+      "pos": [
+        1184,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "File jobs",
+      "sublabel": "DuckDB limits",
+      "type": "backend"
+    },
+    {
+      "id": "sql",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Table jobs",
+      "sublabel": "Trino quotas",
+      "type": "backend"
+    },
+    {
+      "id": "k8s",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Kubernetes",
+      "sublabel": "Worker scheduling",
+      "type": "cloud",
+      "brand": "kubernetes"
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge-api",
+      "from": "edge",
+      "to": "api",
+      "label": "Route",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-policy",
+      "from": "api",
+      "to": "policy",
+      "label": "Policy",
+      "variant": "security"
+    },
+    {
+      "id": "api-store",
+      "from": "api",
+      "to": "store",
+      "label": "Commit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "store-queue",
+      "from": "store",
+      "to": "queue",
+      "label": "Lease",
+      "variant": "dashed"
+    },
+    {
+      "id": "queue-files",
+      "from": "queue",
+      "to": "files",
+      "label": "File"
+    },
+    {
+      "id": "queue-sql",
+      "from": "queue",
+      "to": "sql",
+      "label": "SQL"
+    },
+    {
+      "id": "k8s-queue",
+      "from": "k8s",
+      "to": "queue",
+      "label": "Place"
+    }
+  ]
+}

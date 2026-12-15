@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How two clients use the Canvas API",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-20261214-170013/frontend.html"
+  },
+  "components": [
+    {
+      "id": "web",
+      "pos": [
+        32,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "FRAME portal",
+      "sublabel": "Next.js",
+      "type": "frontend",
+      "brand": "next-js"
+    },
+    {
+      "id": "ui",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Chart editor",
+      "sublabel": "React components",
+      "type": "frontend",
+      "brand": "react"
+    },
+    {
+      "id": "client",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Typed client",
+      "sublabel": "QuerySpec v1",
+      "type": "frontend",
+      "brand": "typescript"
+    },
+    {
+      "id": "server",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "FRAME server",
+      "sublabel": "User delegation",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "api",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Fastify on Node.js",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "host",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Host backend",
+      "sublabel": "Approved caller",
+      "type": "external"
+    },
+    {
+      "id": "own",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Independent UI",
+      "sublabel": "Host renderer",
+      "type": "frontend"
+    },
+    {
+      "id": "dsp",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DSP",
+      "sublabel": "User session",
+      "type": "security"
+    }
+  ],
+  "connections": [
+    {
+      "id": "dsp-web",
+      "from": "dsp",
+      "to": "web",
+      "label": "Sign in",
+      "variant": "security"
+    },
+    {
+      "id": "web-ui",
+      "from": "web",
+      "to": "ui",
+      "label": "Edit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-client",
+      "from": "ui",
+      "to": "client",
+      "label": "Intent",
+      "variant": "emphasis"
+    },
+    {
+      "id": "client-server",
+      "from": "client",
+      "to": "server",
+      "label": "Request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "server-api",
+      "from": "server",
+      "to": "api",
+      "label": "Render",
+      "variant": "emphasis"
+    },
+    {
+      "id": "own-host",
+      "from": "own",
+      "to": "host",
+      "label": "Request"
+    },
+    {
+      "id": "host-api",
+      "from": "host",
+      "to": "api",
+      "label": "Render"
+    }
+  ]
+}

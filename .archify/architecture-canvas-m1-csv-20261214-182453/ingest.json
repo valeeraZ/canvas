@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How one Kubernetes worker imports a CSV file",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-csv-20261214-182453/ingest.html"
+  },
+  "components": [
+    {
+      "id": "api",
+      "pos": [
+        32,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Import request",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "queue",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "One file job",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "pool",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Worker pod A",
+      "sublabel": "Holds the lease",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "opa",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas OPA",
+      "sublabel": "Current grant",
+      "type": "security"
+    },
+    {
+      "id": "k8s",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Kubernetes",
+      "sublabel": "Three worker pods",
+      "type": "cloud",
+      "brand": "kubernetes"
+    },
+    {
+      "id": "source",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "orders.csv",
+      "sublabel": "Pinned version",
+      "type": "database"
+    },
+    {
+      "id": "engine",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DuckDB",
+      "sublabel": "Inside pod A",
+      "type": "backend"
+    },
+    {
+      "id": "output",
+      "pos": [
+        320,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Parquet files",
+      "sublabel": "Private staging",
+      "type": "database"
+    },
+    {
+      "id": "manifest",
+      "pos": [
+        608,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas checks",
+      "sublabel": "Counts and totals",
+      "type": "backend",
+      "brand": "typescript"
+    },
+    {
+      "id": "active",
+      "pos": [
+        896,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "Active version",
+      "type": "database",
+      "brand": "postgresql"
+    }
+  ],
+  "connections": [
+    {
+      "id": "api-queue",
+      "from": "api",
+      "to": "queue",
+      "label": "Enqueue"
+    },
+    {
+      "id": "queue-pool",
+      "from": "queue",
+      "to": "pool",
+      "label": "Lease",
+      "variant": "dashed"
+    },
+    {
+      "id": "pool-opa",
+      "from": "pool",
+      "to": "opa",
+      "label": "Check",
+      "variant": "security"
+    },
+    {
+      "id": "k8s-pool",
+      "from": "k8s",
+      "to": "pool",
+      "label": "Place"
+    },
+    {
+      "id": "pool-engine",
+      "from": "pool",
+      "to": "engine",
+      "label": "If allowed",
+      "variant": "security"
+    },
+    {
+      "id": "source-engine",
+      "from": "source",
+      "to": "engine",
+      "label": "Read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "engine-output",
+      "from": "engine",
+      "to": "output",
+      "label": "Partition",
+      "variant": "emphasis"
+    },
+    {
+      "id": "output-manifest",
+      "from": "output",
+      "to": "manifest",
+      "label": "Verify"
+    },
+    {
+      "id": "manifest-active",
+      "from": "manifest",
+      "to": "active",
+      "label": "If valid",
+      "variant": "security"
+    }
+  ]
+}

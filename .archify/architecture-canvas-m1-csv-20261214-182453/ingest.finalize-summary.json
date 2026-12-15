@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-csv-20261214-182453/ingest.json",
+    "sha256": "70ac48967f86a9cd63553f85967080e2b4933d5d081c00ea9d6dc01a107839d4",
+    "bytes": 3854
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-csv-20261214-182453/ingest.html",
+    "sha256": "ae092f68abffbc95f9ccf20e091cf379a3ef30f6b37e90acaf894aa6173889bd",
+    "bytes": 866189
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-csv-20261214-182453/ingest.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=66053, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-csv-20261214-182453/ingest.finalize.json",
+    "summaryReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-csv-20261214-182453/ingest.finalize-summary.json",
+    "browserCheckReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-csv-20261214-182453/ingest.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 527,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

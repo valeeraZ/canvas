@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Separate job control from the file data path",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-scale-20261214-172900/scale.html"
+  },
+  "components": [
+    {
+      "id": "api",
+      "pos": [
+        32,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Creates import job",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "jobs",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "Job and lease",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "pool",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Worker pool",
+      "sublabel": "Bounded concurrency",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "opa",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas OPA",
+      "sublabel": "Current grant",
+      "type": "security"
+    },
+    {
+      "id": "src",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Source files",
+      "sublabel": "Pinned versions",
+      "type": "database"
+    },
+    {
+      "id": "parse",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Stream parser",
+      "sublabel": "Complete records",
+      "type": "backend"
+    },
+    {
+      "id": "batches",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Buffer pool",
+      "sublabel": "Fixed byte budget",
+      "type": "backend"
+    },
+    {
+      "id": "convert",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DuckDB",
+      "sublabel": "Bounded writers",
+      "type": "backend"
+    },
+    {
+      "id": "man",
+      "pos": [
+        608,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Reconciliation",
+      "sublabel": "Counts and totals",
+      "type": "backend",
+      "brand": "typescript"
+    },
+    {
+      "id": "ds",
+      "pos": [
+        320,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Active version",
+      "sublabel": "Atomic pointer",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "part",
+      "pos": [
+        896,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Parquet parts",
+      "sublabel": "Private staging",
+      "type": "database"
+    }
+  ],
+  "connections": [
+    {
+      "id": "api-jobs",
+      "from": "api",
+      "to": "jobs",
+      "label": "Commit"
+    },
+    {
+      "id": "jobs-pool",
+      "from": "jobs",
+      "to": "pool",
+      "label": "Lease",
+      "variant": "dashed"
+    },
+    {
+      "id": "pool-opa",
+      "from": "pool",
+      "to": "opa",
+      "label": "Check",
+      "variant": "security"
+    },
+    {
+      "id": "pool-batches",
+      "from": "pool",
+      "to": "batches",
+      "label": "If allowed",
+      "variant": "security"
+    },
+    {
+      "id": "src-parse",
+      "from": "src",
+      "to": "parse",
+      "label": "Read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "parse-batches",
+      "from": "parse",
+      "to": "batches",
+      "label": "Fill",
+      "variant": "emphasis"
+    },
+    {
+      "id": "batches-convert",
+      "from": "batches",
+      "to": "convert",
+      "label": "Drain",
+      "variant": "emphasis"
+    },
+    {
+      "id": "convert-part",
+      "from": "convert",
+      "to": "part",
+      "label": "Write",
+      "variant": "emphasis"
+    },
+    {
+      "id": "part-man",
+      "from": "part",
+      "to": "man",
+      "label": "Verify"
+    },
+    {
+      "id": "man-ds",
+      "from": "man",
+      "to": "ds",
+      "label": "If valid",
+      "variant": "security"
+    }
+  ]
+}

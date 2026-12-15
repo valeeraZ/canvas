@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "efcc478b-acdd-4df5-9d21-6b631f4679ab",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.json",
+  "output": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-scale-20261214-172900/scale.html",
+  "specification": {
+    "sha256": "cdcea451aca78422ce3d1b4a7404fcc086ecabbf69fa49359c8ff8c75f2b380c",
+    "bytes": 4197
+  },
+  "artifact": {
+    "sha256": "31d2af02d4a9bcfaf7f55eb681adef357632b2531a106d1ff532ff23f1f731bf",
+    "bytes": 863525
+  }
+}

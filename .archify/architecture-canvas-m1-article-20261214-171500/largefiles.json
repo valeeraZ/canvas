@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How a large file becomes a queryable dataset",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": ".archify/architecture-canvas-m1-article-20261214-171500/largefiles.html"
+  },
+  "components": [
+    {
+      "id": "client",
+      "pos": [
+        32,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Upload client",
+      "sublabel": "Resume by part",
+      "type": "frontend",
+      "brand": "typescript"
+    },
+    {
+      "id": "api",
+      "pos": [
+        320,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Canvas API",
+      "sublabel": "Grants and limits",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "jobs",
+      "pos": [
+        608,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "PostgreSQL",
+      "sublabel": "Job and version",
+      "type": "database",
+      "brand": "postgresql"
+    },
+    {
+      "id": "job",
+      "pos": [
+        896,
+        34
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "File worker",
+      "sublabel": "Recheck access",
+      "type": "backend",
+      "brand": "node-js"
+    },
+    {
+      "id": "obj",
+      "pos": [
+        32,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Object store",
+      "sublabel": "Private raw file",
+      "type": "cloud"
+    },
+    {
+      "id": "parse",
+      "pos": [
+        896,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Stream reader",
+      "sublabel": "Rows in batches",
+      "type": "backend"
+    },
+    {
+      "id": "write",
+      "pos": [
+        608,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "DuckDB",
+      "sublabel": "Check and convert",
+      "type": "backend"
+    },
+    {
+      "id": "ready",
+      "pos": [
+        320,
+        208
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "label": "Parquet parts",
+      "sublabel": "Staged version",
+      "type": "database"
+    },
+    {
+      "id": "read",
+      "pos": [
+        32,
+        382
+      ],
+      "size": [
+        180,
+        78
+      ],
+      "type": "backend",
+      "label": "Object reader",
+      "sublabel": "Pinned version"
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-api",
+      "from": "client",
+      "to": "api",
+      "label": "Permit",
+      "variant": "security"
+    },
+    {
+      "id": "api-jobs",
+      "from": "api",
+      "to": "jobs",
+      "label": "Commit"
+    },
+    {
+      "id": "jobs-job",
+      "from": "jobs",
+      "to": "job",
+      "label": "Lease",
+      "variant": "dashed"
+    },
+    {
+      "id": "client-obj",
+      "from": "client",
+      "to": "obj",
+      "label": "Parts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "job-parse",
+      "from": "job",
+      "to": "parse",
+      "label": "Start"
+    },
+    {
+      "id": "parse-write",
+      "from": "parse",
+      "to": "write",
+      "label": "Rows",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write-ready",
+      "from": "write",
+      "to": "ready",
+      "label": "If allowed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ready-api",
+      "from": "ready",
+      "to": "api",
+      "label": "Promote"
+    },
+    {
+      "id": "open",
+      "from": "obj",
+      "to": "read",
+      "label": "Read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "stream",
+      "from": "read",
+      "to": "parse",
+      "label": "Checked bytes",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "bottom",
+      "via": [
+        [
+          986,
+          421
+        ]
+      ]
+    }
+  ]
+}

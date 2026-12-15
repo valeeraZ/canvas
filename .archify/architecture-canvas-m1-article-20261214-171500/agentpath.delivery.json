@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "319f1618-03bd-47f5-a49d-4468724ab568",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.json",
+  "output": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.html",
+  "specification": {
+    "sha256": "d20a14e15a1bd3a6f9c1a5e23a364f8baf0ea5b203dabf32fdb460265126d9b0",
+    "bytes": 3177
+  },
+  "artifact": {
+    "sha256": "770dde494a8e0dd435c63cfa482f98d439de3b1167a86680ded54ed3c075a135",
+    "bytes": 851826
+  }
+}

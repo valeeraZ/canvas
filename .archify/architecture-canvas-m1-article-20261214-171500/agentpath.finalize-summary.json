@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.json",
+    "sha256": "d20a14e15a1bd3a6f9c1a5e23a364f8baf0ea5b203dabf32fdb460265126d9b0",
+    "bytes": 3177
+  },
+  "artifact": {
+    "path": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.html",
+    "sha256": "770dde494a8e0dd435c63cfa482f98d439de3b1167a86680ded54ed3c075a135",
+    "bytes": 851826
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome transport: Node v24.10.0, libuv 1.51.0, darwin; pid=57037, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.finalize.json",
+    "summaryReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.finalize-summary.json",
+    "browserCheckReceipt": "/Users/sylvain/Work/canvas/.archify/architecture-canvas-m1-article-20261214-171500/agentpath.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 431,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}
